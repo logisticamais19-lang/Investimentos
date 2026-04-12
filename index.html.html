@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvestPro 3.0 • Independência Financeira - CORRIGIDO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import { getFirestore, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCD-VnE5r0pAydQz4_rvHOg_GJ2LkmtE5k",
+      authDomain: "investpro3-f6bda.firebaseapp.com",
+      projectId: "investpro3-f6bda",
+      storageBucket: "investpro3-f6bda.firebasestorage.app",
+      messagingSenderId: "1062830474195",
+      appId: "1:1062830474195:web:d65ec7fe6d7b443f8c6526"
+    };
+
+    const firebaseConfigurado = firebaseConfig.apiKey !== "COLE_SUA_API_KEY_AQUI";
+
+    if (firebaseConfigurado) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        window._fb = { auth, db, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, doc, setDoc, getDoc };
+        window.addEventListener('load', () => { if (typeof window.iniciarListenerAuth === 'function') window.iniciarListenerAuth(); });
+      } catch (e) {
+        console.error('Erro ao inicializar Firebase:', e);
+        window._fb = null;
+      }
+    } else {
+      window._fb = null;
+    }
+  </script>
+
+<style>
+:root {
+  --bg: #050810; --surface: #0d1117; --surface-2: #131820; --surface-3: #1a2030;
+  --border: #1e2a3a; --border-2: #243040; --text: #e8edf5; --text-2: #8896aa; --text-3: #566070;
+  --accent: #00d4a0; --accent-2: #00b885; --accent-dim: rgba(0, 212, 160, 0.12); --accent-glow: rgba(0, 212, 160, 0.25);
+  --blue: #4da6ff; --blue-dim: rgba(77, 166, 255, 0.12); --amber: #ffb347; --amber-dim: rgba(255, 179, 71, 0.12);
+  --red: #ff5a5a; --red-dim: rgba(255, 90, 90, 0.12); --purple: #a78bfa; --purple-dim: rgba(167, 139, 250, 0.12);
+  --gold: #ffd700; --gold-dim: rgba(255, 215, 0, 0.12); --r: 16px; --r2: 12px; --sidebar: 268px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); display: flex; overflow: hidden; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
+
+#tela-login { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 9999; background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,212,160,0.08) 0%, transparent 60%), linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 100% 100%, 40px 40px, 40px 40px; }
+.login-wrapper { width: 100%; max-width: 440px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.mode-selector { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 5px; gap: 5px; }
+.mode-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border: none; border-radius: var(--r2); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.22s ease; background: transparent; color: var(--text-3); }
+.mode-btn:hover { color: var(--text); }
+.mode-btn.active-online { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(0,212,160,0.25); }
+.mode-btn.active-offline { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(77,166,255,0.25); }
+.mode-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mode-btn.active-online .mode-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse-green 2s infinite; }
+@keyframes pulse-green { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.login-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 36px 32px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.03); position: relative; overflow: hidden; }
+.login-box::before { content: ''; position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(0,212,160,0.07) 0%, transparent 70%); pointer-events: none; }
+.offline-notice { background: var(--blue-dim); border: 1px solid rgba(77,166,255,0.2); border-radius: var(--r2); padding: 11px 14px; font-size: 12px; color: var(--blue); line-height: 1.5; margin-bottom: 20px; display: none; }
+.offline-notice.show { display: block; }
+.firebase-notice { background: var(--amber-dim); border: 1px solid rgba(255,179,71,0.2); border-radius: var(--r2); padding: 11px 14px; font-size: 12px; color: var(--amber); line-height: 1.5; margin-bottom: 20px; display: none; }
+.firebase-notice.show { display: block; }
+
+.login-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.login-logo-icon { width: 46px; height: 46px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 24px var(--accent-glow); }
+.login-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+.login-sub { font-size: 13px; color: var(--text-3); margin-bottom: 24px; line-height: 1.5; }
+
+.login-tabs { display: flex; background: var(--surface-2); border-radius: var(--r2); padding: 4px; margin-bottom: 22px; gap: 4px; }
+.login-tab { flex: 1; padding: 9px; border: none; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; background: transparent; color: var(--text-3); }
+.login-tab.active { background: var(--surface-3); color: var(--text); }
+
+.login-field { margin-bottom: 14px; }
+.login-field label { display: block; font-size: 11px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 7px; }
+.login-field-wrap { position: relative; }
+.login-field input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 12px 42px 12px 15px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.login-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.toggle-pass { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-3); font-size: 16px; padding: 4px; line-height: 1; transition: color 0.2s; }
+.toggle-pass:hover { color: var(--text-2); }
+.login-forgot { display: block; text-align: right; font-size: 12px; color: var(--text-3); cursor: pointer; margin-top: -8px; margin-bottom: 16px; text-decoration: none; transition: color 0.2s; }
+.login-forgot:hover { color: var(--accent); }
+#offline-nome-field { display: none; }
+
+.login-btn { width: 100%; padding: 13px; background: var(--accent); border: none; border-radius: var(--r2); color: #000; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; margin-top: 4px; position: relative; overflow: hidden; }
+.login-btn:hover { background: var(--accent-2); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,212,160,0.25); }
+.login-btn:active { transform: translateY(0); }
+.login-btn.loading { pointer-events: none; opacity: 0.7; }
+.login-btn.offline-style { background: var(--blue); }
+.login-btn.offline-style:hover { background: #3a8fd4; box-shadow: 0 8px 20px rgba(77,166,255,0.25); }
+
+#login-erro { background: var(--red-dim); border: 1px solid rgba(255, 90, 90, 0.3); border-radius: var(--r2); padding: 10px 14px; font-size: 13px; color: var(--red); margin-top: 12px; display: none; animation: shake 0.3s ease; }
+#login-sucesso { background: var(--accent-dim); border: 1px solid rgba(0,212,160,0.3); border-radius: var(--r2); padding: 10px 14px; font-size: 13px; color: var(--accent); margin-top: 12px; display: none; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.mode-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; letter-spacing: 0.04em; }
+.mode-badge.online { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(0,212,160,0.2); }
+.mode-badge.offline { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(77,166,255,0.2); }
+.mode-badge .dot { width: 6px; height: 6px; border-radius: 50%; }
+.mode-badge.online .dot { background: var(--accent); animation: pulse-green 2s infinite; }
+.mode-badge.offline .dot { background: var(--blue); }
+
+#sidebar { width: var(--sidebar); min-width: var(--sidebar); background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100vh; transition: transform 0.3s ease; z-index: 100; }
+.sidebar-logo { padding: 24px 20px 18px; border-bottom: 1px solid var(--border); }
+.logo-mark { display: flex; align-items: center; gap: 12px; }
+.logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 0 20px var(--accent-glow); flex-shrink: 0; }
+.logo-text h1 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+.logo-text p { font-size: 11px; color: var(--accent); font-weight: 500; margin-top: 1px; }
+.logo-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-dim); color: var(--accent); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-top: 10px; border: 1px solid rgba(0, 212, 160, 0.2); }
+
+nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
+.nav-section { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; padding: 0 8px; margin-bottom: 5px; margin-top: 14px; }
+.nav-section:first-child { margin-top: 0; }
+.nav-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: none; background: transparent; color: var(--text-2); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; border-radius: var(--r2); cursor: pointer; transition: all 0.18s ease; text-align: left; position: relative; }
+.nav-btn:hover { background: var(--surface-2); color: var(--text); }
+.nav-btn.active { background: var(--accent-dim); color: var(--accent); }
+.nav-btn.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 60%; background: var(--accent); border-radius: 0 3px 3px 0; }
+.nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+.nav-new { font-size: 9px; background: var(--accent); color: #000; font-weight: 700; padding: 1px 6px; border-radius: 99px; margin-left: auto; }
+
+.sidebar-footer { padding: 14px; border-top: 1px solid var(--border); }
+.streak-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 13px; margin-bottom: 10px; }
+.streak-label { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; }
+.streak-count { display: flex; align-items: baseline; gap: 6px; margin-top: 5px; }
+.streak-count .num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--accent); }
+.streak-count .unit { font-size: 12px; color: var(--text-2); }
+.streak-msg { font-size: 11px; color: var(--text-2); margin-top: 5px; line-height: 1.4; }
+.btn-logout { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px; background: transparent; border: 1px solid var(--border); border-radius: var(--r2); color: var(--text-3); font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.18s ease; }
+.btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+#main { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; z-index: 50; }
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+#menu-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--text-2); font-size: 20px; padding: 4px; }
+#page-title { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+.topbar-actions { display: flex; align-items: center; gap: 7px; }
+.topbar-btn { display: flex; align-items: center; gap: 5px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); padding: 6px 13px; border-radius: var(--r2); font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.18s ease; }
+.topbar-btn:hover { border-color: var(--accent); color: var(--accent); }
+.topbar-btn.primary { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
+.topbar-btn.primary:hover { background: var(--accent-2); }
+.topbar-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+#content { flex: 1; overflow-y: auto; padding: 24px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; }
+.card-sm { padding: 16px; }
+.card-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.card-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g12 { grid-template-columns: repeat(12, 1fr); }
+.c3 { grid-column: span 3; }
+.c4 { grid-column: span 4; }
+.c5 { grid-column: span 5; }
+.c6 { grid-column: span 6; }
+.c7 { grid-column: span 7; }
+.c8 { grid-column: span 8; }
+.c12 { grid-column: span 12; }
+
+.metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 18px 20px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+.metric-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.metric-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.metric-card.green::after { background: linear-gradient(90deg, var(--accent), transparent); }
+.metric-card.blue::after { background: linear-gradient(90deg, var(--blue), transparent); }
+.metric-card.amber::after { background: linear-gradient(90deg, var(--amber), transparent); }
+.metric-card.purple::after { background: linear-gradient(90deg, var(--purple), transparent); }
+.metric-card.gold::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.metric-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); }
+.metric-value { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--text); margin-top: 7px; line-height: 1; letter-spacing: -0.03em; }
+.metric-sub { font-size: 11px; color: var(--text-3); margin-top: 5px; }
+.metric-badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; margin-top: 7px; }
+.metric-badge.green { background: var(--accent-dim); color: var(--accent); }
+.metric-badge.blue { background: var(--blue-dim); color: var(--blue); }
+.metric-badge.amber { background: var(--amber-dim); color: var(--amber); }
+
+.hero-card { background: linear-gradient(135deg, #061a14 0%, #0a2020 50%, #061030 100%); border: 1px solid rgba(0, 212, 160, 0.2); border-radius: var(--r); padding: 26px; position: relative; overflow: hidden; }
+.hero-card::before { content: ''; position: absolute; top: -80px; right: -80px; width: 250px; height: 250px; background: radial-gradient(circle, rgba(0, 212, 160, 0.12) 0%, transparent 70%); pointer-events: none; }
+.hero-label { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
+.hero-value { font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 800; color: #fff; margin-top: 6px; letter-spacing: -0.04em; line-height: 1; }
+.hero-sub { font-size: 12px; color: rgba(255, 255, 255, 0.4); margin-top: 7px; }
+
+.progress-track { height: 8px; background: var(--surface-3); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 10px var(--accent-glow); }
+
+label.field-label { display: block; font-size: 11px; font-weight: 600; color: var(--text-3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+.field-input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 11px 15px; color: var(--text); font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 3px; background: var(--surface-3); outline: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); cursor: pointer; }
+
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+.section-sub { font-size: 12px; color: var(--text-3); margin-top: 3px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: var(--r2); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.18s ease; }
+.btn-primary { background: var(--accent); color: #000; }
+.btn-primary:hover { background: var(--accent-2); }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--text-2); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: var(--red-dim); border-color: rgba(255,90,90,0.3); color: var(--red); }
+.btn-danger:hover { background: rgba(255,90,90,0.2); }
+.btn-full { width: 100%; }
+.btn-lg { padding: 12px; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r); }
+table { width: 100%; border-collapse: collapse; }
+th { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+td { padding: 10px 14px; font-size: 13px; color: var(--text-2); border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface-2); }
+.r { text-align: right; }
+.mono { font-family: 'Syne', sans-serif; font-weight: 600; color: var(--text); }
+
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+.tag-green { background: var(--accent-dim); color: var(--accent); }
+.tag-blue { background: var(--blue-dim); color: var(--blue); }
+.tag-amber { background: var(--amber-dim); color: var(--amber); }
+
+.info-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 12px 14px; }
+.info-box-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); }
+.info-box-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); margin-top: 3px; }
+
+.validation-msg { display: none; background: var(--red-dim); border: 1px solid rgba(255,90,90,0.3); border-radius: var(--r2); padding: 12px 16px; font-size: 13px; color: var(--red); margin-bottom: 16px; }
+.validation-msg.show { display: block; }
+
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--surface-3); border: 1px solid var(--border-2); border-radius: var(--r2); padding: 10px 18px; font-size: 13px; font-weight: 500; color: var(--text); z-index: 10000; opacity: 0; pointer-events: none; transition: all 0.3s ease; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast.error { border-color: rgba(255,90,90,0.4); color: var(--red); }
+
+.divider { height: 1px; background: var(--border); }
+.dica-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; display: flex; gap: 14px; align-items: flex-start; transition: border-color 0.2s; }
+.dica-box:hover { border-color: var(--border-2); }
+.dica-icon { font-size: 22px; flex-shrink: 0; }
+.dica-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.dica-text { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+.goal-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+.goal-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.goal-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 3px 0 0 3px; }
+.goal-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); }
+.goal-value { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--accent); margin-top: 4px; }
+.goal-delete { position: absolute; top: 14px; right: 14px; background: transparent; border: none; cursor: pointer; color: var(--text-3); font-size: 14px; padding: 4px 6px; border-radius: 6px; transition: all 0.18s; }
+.goal-delete:hover { background: var(--red-dim); color: var(--red); }
+.goal-progress-wrap { margin-top: 14px; position: relative; }
+.goal-progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.goal-progress-label span { font-size: 11px; color: var(--text-3); }
+.goal-progress-label .goal-pct { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; }
+.goal-pct.done { color: var(--accent); }
+.goal-pct.near { color: var(--amber); }
+.goal-pct.early { color: var(--text-3); }
+.goal-track { height: 10px; background: var(--surface-3); border-radius: 99px; overflow: visible; position: relative; }
+.goal-fill { height: 100%; border-radius: 99px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); position: relative; max-width: 100%; }
+.goal-fill.done { background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 12px var(--accent-glow); }
+.goal-fill.near { background: linear-gradient(90deg, var(--amber), #e09a30); box-shadow: 0 0 10px rgba(255,179,71,0.3); }
+.goal-fill.early { background: linear-gradient(90deg, var(--blue), #3a8fd4); }
+.goal-info-row { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; color: var(--text-3); }
+.goal-info-row .highlight { color: var(--accent); font-weight: 600; }
+
+.add-goal-form { background: var(--surface-2); border: 1px dashed var(--border-2); border-radius: var(--r); padding: 20px; display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.add-goal-form .form-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+
+.carteira-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.carteira-row:last-child { border-bottom: none; }
+.carteira-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.carteira-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.carteira-pct { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); width: 40px; text-align: right; flex-shrink: 0; }
+.carteira-val { font-size: 12px; color: var(--accent); width: 80px; text-align: right; flex-shrink: 0; }
+
+.learn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.learn-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; cursor: pointer; transition: all 0.2s; text-align: center; }
+.learn-card:hover { border-color: var(--accent); transform: translateY(-3px); background: var(--surface-3); }
+.learn-icon { font-size: 32px; margin-bottom: 10px; }
+.learn-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.learn-sub { font-size: 11px; color: var(--text-3); }
+.risk-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-top: 8px; }
+.risk-tag.baixo { background: var(--accent-dim); color: var(--accent); }
+.risk-tag.medio { background: var(--amber-dim); color: var(--amber); }
+.risk-tag.alto { background: var(--red-dim); color: var(--red); }
+
+#modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9000; display: none; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(4px); }
+#modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 28px; max-width: 560px; width: 100%; max-height: 80vh; overflow-y: auto; position: relative; }
+.modal-close { position: absolute; top: 16px; right: 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text-3); cursor: pointer; font-size: 14px; padding: 4px 8px; transition: all 0.18s; }
+.modal-close:hover { border-color: var(--red); color: var(--red); }
+.modal-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.modal-render-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 16px; }
+.modal-render-tag.baixo { background: var(--accent-dim); color: var(--accent); }
+.modal-render-tag.medio { background: var(--amber-dim); color: var(--amber); }
+.modal-render-tag.alto { background: var(--red-dim); color: var(--red); }
+.modal-body h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); margin: 18px 0 8px; }
+.modal-body p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+.modal-body ul { margin: 8px 0 8px 18px; display: flex; flex-direction: column; gap: 5px; }
+.modal-body li { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.modal-body .highlight { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 12px 14px; font-size: 13px; color: var(--text-2); margin: 14px 0; line-height: 1.5; }
+
+.mes-alert { border-radius: var(--r); padding: 14px 18px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid; }
+.mes-alert.warn { background: var(--amber-dim); border-color: rgba(255, 179, 71, 0.3); }
+.mes-alert.danger { background: var(--red-dim); border-color: rgba(255, 90, 90, 0.3); }
+.mes-alert.ok { background: var(--accent-dim); border-color: rgba(0, 212, 160, 0.3); }
+.mes-alert-icon { font-size: 22px; }
+.mes-alert-text { font-size: 14px; font-weight: 600; color: var(--text); }
+.mes-alert-sub { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+
+.achievement { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: var(--r); border: 1px solid var(--border); }
+.achievement.unlocked { background: var(--surface-2); border-color: var(--border-2); }
+.achievement.locked { background: var(--surface); opacity: 0.5; }
+.ach-icon { font-size: 24px; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ach-icon.gold { background: var(--gold-dim); }
+.ach-icon.locked-bg { background: var(--surface-3); }
+.ach-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.ach-desc { font-size: 12px; color: var(--text-3); margin-top: 3px; }
+.ach-status { font-size: 18px; flex-shrink: 0; }
+
+#overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 90; }
+
+@media (max-width: 768px) {
+  #sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); height: 100vh; }
+  #sidebar.open { transform: translateX(0); }
+  #overlay.open { display: block; }
+  #menu-toggle { display: block; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .g12 { grid-template-columns: 1fr; }
+  .c3,.c4,.c5,.c6,.c7,.c8,.c12 { grid-column: span 1; }
+  #content { padding: 14px; }
+  .hero-value { font-size: 30px; }
+  .topbar-btn span { display: none; }
+  .add-goal-form { flex-direction: column; }
+  .login-wrapper { max-width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA DE LOGIN -->
+<div id="tela-login">
+  <div class="login-wrapper">
+    <div class="mode-selector" id="mode-selector">
+      <button class="mode-btn" id="btn-mode-online" onclick="selecionarModo('online')">
+        <span class="mode-dot"></span> ☁️ Modo Online
+      </button>
+      <button class="mode-btn" id="btn-mode-offline" onclick="selecionarModo('offline')">
+        <span class="mode-dot"></span> 💻 Modo Offline
+      </button>
+    </div>
+
+    <div class="login-box">
+      <div id="firebase-notice" class="firebase-notice">
+        ⚠️ Firebase não configurado. Configure as credenciais no código para usar o modo online.
+      </div>
+      <div id="offline-notice" class="offline-notice">
+        💻 <strong>Modo Offline:</strong> Dados salvos localmente neste navegador.
+      </div>
+
+      <div class="login-logo">
+        <div class="login-logo-icon">📈</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text)">InvestPro</div>
+          <div style="font-size:11px;color:var(--accent)">Independência Financeira</div>
+        </div>
+      </div>
+
+      <div class="login-title" id="login-titulo">Bem-vindo de volta 👋</div>
+      <div class="login-sub" id="login-subtitulo">Entre com sua conta para acessar seus dados na nuvem.</div>
+
+      <div id="login-tabs-wrap" class="login-tabs" style="display:none">
+        <button class="login-tab active" id="tab-login-btn" onclick="trocarTelaLogin('login')">Entrar</button>
+        <button class="login-tab" id="tab-cadastro-btn" onclick="trocarTelaLogin('cadastro')">Criar Conta</button>
+      </div>
+
+      <div id="offline-nome-field" class="login-field" style="display:none">
+        <label for="offline-nome">Seu nome (apelido)</label>
+        <div class="login-field-wrap">
+          <input id="offline-nome" type="text" placeholder="Ex: João ou Investidor">
+        </div>
+      </div>
+
+      <div id="campos-online" style="display:none">
+        <div class="login-field">
+          <label for="login-email">E-mail</label>
+          <div class="login-field-wrap">
+            <input id="login-email" type="email" placeholder="seu@email.com" onkeydown="if(event.key==='Enter')fazerLogin()">
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="login-senha">Senha</label>
+          <div class="login-field-wrap">
+            <input id="login-senha" type="password" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter')fazerLogin()">
+            <button class="toggle-pass" onclick="toggleSenha()" title="Mostrar/ocultar senha">👁</button>
+          </div>
+        </div>
+
+        <div class="login-field" id="confirmar-senha-field" style="display:none">
+          <label for="login-senha2">Confirmar Senha</label>
+          <div class="login-field-wrap">
+            <input id="login-senha2" type="password" placeholder="Repita a senha" onkeydown="if(event.key==='Enter')fazerLogin()">
+            <button class="toggle-pass" onclick="toggleSenha2()" title="Mostrar/ocultar senha">👁</button>
+          </div>
+        </div>
+
+        <a class="login-forgot" id="link-esqueceu" onclick="esqueceuSenha()" style="display:block">
+          Esqueci minha senha
+        </a>
+      </div>
+
+      <button class="login-btn" id="login-btn-acao" onclick="fazerLogin()">Entrar</button>
+
+      <div id="login-erro"></div>
+      <div id="login-sucesso"></div>
+    </div>
+  </div>
+</div>
+
+<!-- APLICAÇÃO PRINCIPAL -->
+<div id="app-principal" style="display:none;width:100%;height:100vh;overflow:hidden">
+
+  <div id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">📈</div>
+        <div class="logo-text">
+          <h1>InvestPro</h1>
+          <p>Painel Financeiro</p>
+        </div>
+      </div>
+      <div class="logo-badge" id="sidebar-badge">✦ v3.0 ✅</div>
+    </div>
+
+    <nav>
+      <div class="nav-section">Finanças</div>
+      <button class="nav-btn active" data-tab="0" onclick="showTab(0)"><span class="nav-icon">🏠</span> Dashboard</button>
+      <button class="nav-btn" data-tab="1" onclick="showTab(1)"><span class="nav-icon">🎯</span> Planejamento</button>
+      <button class="nav-btn" data-tab="2" onclick="showTab(2)"><span class="nav-icon">📅</span> Projeção Mensal</button>
+      <button class="nav-btn" data-tab="4" onclick="showTab(4)"><span class="nav-icon">📊</span> Resumo Anual</button>
+      <button class="nav-btn" data-tab="5" onclick="showTab(5)"><span class="nav-icon">🥧</span> Distribuição</button>
+
+      <div class="nav-section">Ferramentas</div>
+      <button class="nav-btn" data-tab="3" onclick="showTab(3)"><span class="nav-icon">🧮</span> Calculadora</button>
+      <button class="nav-btn" data-tab="6" onclick="showTab(6)"><span class="nav-icon">🏆</span> Metas</button>
+      <button class="nav-btn" data-tab="7" onclick="showTab(7)"><span class="nav-icon">📋</span> Histórico Real</button>
+      <button class="nav-btn" data-tab="11" onclick="showTab(11)"><span class="nav-icon">📆</span> Mês Atual <span class="nav-new">Novo</span></button>
+
+      <div class="nav-section">Crescimento</div>
+      <button class="nav-btn" data-tab="8" onclick="showTab(8)"><span class="nav-icon">📚</span> Aprenda</button>
+      <button class="nav-btn" data-tab="9" onclick="showTab(9)"><span class="nav-icon">🛡️</span> Carteira Ideal</button>
+      <button class="nav-btn" data-tab="10" onclick="showTab(10)"><span class="nav-icon">🎖️</span> Conquistas</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="streak-card">
+        <div class="streak-label">⚡ Total de Aportes</div>
+        <div class="streak-count">
+          <span class="num" id="streak-count">0</span>
+          <span class="unit">aportes</span>
+        </div>
+        <div class="streak-msg" id="streak-msg">Registre seu primeiro aporte!</div>
+      </div>
+      <button class="btn-logout" onclick="fazerLogout()">🚪 Sair</button>
+    </div>
+  </div>
+
+  <div id="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div id="page-title">Dashboard</div>
+        <div id="topbar-mode-badge" class="mode-badge online">
+          <span class="dot"></span>
+          <span id="mode-badge-text">Online</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn primary" onclick="salvarDados()" id="btn-salvar">
+          ☁️ <span>Salvar</span>
+        </button>
+        <button class="topbar-btn" onclick="exportData()">⬇️ <span>Exportar</span></button>
+        <button class="topbar-btn" onclick="triggerImport()">⬆️ <span>Importar</span></button>
+        <button class="topbar-btn danger" onclick="resetAll()">🗑️ <span>Resetar</span></button>
+      </div>
+    </div>
+
+    <input type="file" id="import-input" accept=".json" style="display:none" onchange="importData(event)">
+
+    <div id="content">
+      <!-- ABA 0: DASHBOARD -->
+      <div id="tab-0" class="tab-panel active">
+        <div class="grid g4" style="margin-bottom:14px">
+          <div class="metric-card green">
+            <div class="metric-label">Patrimônio Projetado</div>
+            <div id="d-patrimonio" class="metric-value">R$ 0</div>
+            <div class="metric-sub">Ao atingir a meta</div>
+            <div id="d-rentab-badge" class="metric-badge green">+0%</div>
+          </div>
+          <div class="metric-card blue">
+            <div class="metric-label">Total Real Aportado</div>
+            <div id="d-total-real" class="metric-value">R$ 0</div>
+            <div class="metric-sub">Registrado no Histórico</div>
+          </div>
+          <div class="metric-card amber">
+            <div class="metric-label">Aporte Mensal</div>
+            <div id="d-aporte" class="metric-value">R$ 0</div>
+            <div id="d-aporte-anual" class="metric-sub">R$ 0 por ano</div>
+          </div>
+          <div class="metric-card purple">
+            <div class="metric-label">Taxa Mensal</div>
+            <div id="d-taxa-m" class="metric-value">0%</div>
+            <div id="d-taxa-sub" class="metric-sub">Taxa anual: 0%</div>
+          </div>
+        </div>
+
+        <div class="grid g12" style="margin-bottom:14px">
+          <div class="c4 hero-card">
+            <div class="hero-label">Tempo até a Aposentadoria</div>
+            <div id="d-tempo" class="hero-value">0 anos</div>
+            <div id="d-tempo-sub" class="hero-sub">Configure o Planejamento</div>
+          </div>
+          <div class="c8 card">
+            <div class="metric-label">Meta Principal</div>
+            <div id="d-meta-val" class="metric-value" style="margin-top:10px;font-size:18px">R$ 1.000.000</div>
+            <div class="progress-track" style="margin-top:10px">
+              <div id="d-progress-bar" class="progress-fill" style="width:0%"></div>
+            </div>
+            <div id="d-progress-text" class="metric-sub" style="margin-top:7px">0% concluído</div>
+            <div style="margin-top:12px"><span id="d-falta" class="metric-badge amber">Falta R$ 0</span></div>
+          </div>
+        </div>
+
+        <div class="grid g12">
+          <div class="c8 card">
+            <div class="section-header" style="margin-bottom:14px">
+              <div><div class="card-title">Evolução do Patrimônio</div><div class="card-sub">Projeção anual consolidada</div></div>
+            </div>
+            <canvas id="patrimonioChart" height="100"></canvas>
+          </div>
+          <div class="c4 card">
+            <div class="section-header" style="margin-bottom:14px">
+              <div><div class="card-title">Alocação</div><div class="card-sub">Distribuição atual</div></div>
+            </div>
+            <canvas id="pieChart" height="180"></canvas>
+          </div>
+          <div class="c12 card">
+            <div class="section-header" style="margin-bottom:14px">
+              <div><div class="card-title">Investido × Acumulado</div><div class="card-sub">Capital aportado vs patrimônio com juros compostos</div></div>
+            </div>
+            <canvas id="comparativeChart" height="75"></canvas>
+          </div>
+        </div>
+        <div id="dicas-container" class="grid g3" style="margin-top:14px"></div>
+      </div>
+
+      <!-- ABA 1: PLANEJAMENTO -->
+      <div id="tab-1" class="tab-panel">
+        <div class="section-header">
+          <div><div class="section-title">Parâmetros do Plano</div><div class="section-sub">Ajuste e todos os cálculos se atualizam automaticamente</div></div>
+        </div>
+        <div id="val-msg" class="validation-msg">⚠️ A idade de aposentadoria deve ser maior que a idade atual.</div>
+        <div class="grid g2">
+          <div class="card"><label class="field-label">Idade Atual</label><input id="p-idade-atual" class="field-input" type="number" value="30" min="1" max="100" oninput="updateAll()"></div>
+          <div class="card"><label class="field-label">Idade de Aposentadoria</label><input id="p-idade-apos" class="field-input" type="number" value="48" min="1" max="100" oninput="updateAll()"></div>
+          <div class="card"><label class="field-label">Aporte Mensal Planejado (R$)</label><input id="p-aporte" class="field-input" type="number" value="1300" min="0" oninput="updateAll()"></div>
+          <div class="card"><label class="field-label">Taxa de Retorno Anual (%)</label><input id="p-taxa" class="field-input" type="number" value="10" step="0.1" min="0" oninput="updateAll()"></div>
+          <div class="card"><label class="field-label">Patrimônio Inicial (R$)</label><input id="p-inicial" class="field-input" type="number" value="0" min="0" oninput="updateAll()"></div>
+          <div class="card"><label class="field-label">Meta Principal (R$)</label><input id="p-meta" class="field-input" type="number" value="1000000" min="1" oninput="updateAll()"></div>
+          <div class="card"><label class="field-label">Inflação Anual Estimada (%)</label><input id="p-inflacao" class="field-input" type="number" value="4.5" step="0.1" min="0" oninput="updateAll()"></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;justify-content:center">
+            <div class="info-box"><div class="info-box-label">Meses restantes</div><div id="p-meses" class="info-box-val">0</div></div>
+          </div>
+        </div>
+        <div class="grid g3" style="margin-top:14px">
+          <div class="card card-sm"><div class="metric-label">Patrimônio Projetado Nominal</div><div id="p-projetado" class="info-box-val" style="margin-top:5px">R$ 0</div></div>
+          <div class="card card-sm"><div class="metric-label">Patrimônio Real (com inflação)</div><div id="p-projetado-real" class="info-box-val" style="margin-top:5px">R$ 0</div><div class="metric-sub" style="margin-top:3px">Poder de compra de hoje</div></div>
+          <div class="card card-sm"><div class="metric-label">Renda Passiva Mensal (4% a.a.)</div><div id="p-renda-passiva" class="info-box-val" style="margin-top:5px">R$ 0</div><div class="metric-sub" style="margin-top:3px">Regra dos 4%</div></div>
+        </div>
+      </div>
+
+      <!-- ABA 2: PROJEÇÃO MENSAL -->
+      <div id="tab-2" class="tab-panel">
+        <div class="section-header"><div><div class="section-title">Projeção Mensal Detalhada</div><div class="section-sub">Saldo, aportes e juros mês a mês</div></div></div>
+        <div class="card" style="padding:0">
+          <div class="table-wrap" style="border:none;max-height:calc(100vh - 200px)">
+            <table>
+              <thead><tr><th>Mês</th><th>Ano</th><th class="r">Saldo Inicial</th><th class="r">Aporte</th><th class="r">Juros</th><th class="r">Saldo Final</th></tr></thead>
+              <tbody id="tabela-projecao"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: CALCULADORA -->
+      <div id="tab-3" class="tab-panel">
+        <div class="section-header"><div><div class="section-title">Calculadora de Simulação</div><div class="section-sub">Simule sem alterar seu plano principal</div></div></div>
+        <div class="grid g12">
+          <div class="c4 card">
+            <div class="card-title" style="margin-bottom:16px">Parâmetros</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div><label class="field-label">Valor Inicial (R$)</label><input id="c-inicial" class="field-input" type="number" value="1000" min="0"></div>
+              <div><label class="field-label">Aporte Mensal (R$)</label><input id="c-aporte" class="field-input" type="number" value="500" min="0"></div>
+              <div><label class="field-label">Taxa Anual (%)</label><input id="c-taxa" class="field-input" type="number" value="10" step="0.1" min="0"></div>
+              <div><label class="field-label">Período (meses)</label><input id="c-meses" class="field-input" type="number" value="120" min="1"></div>
+              <button class="btn btn-primary btn-full btn-lg" onclick="calcular()">Calcular Simulação</button>
+              <button class="btn btn-outline btn-full" onclick="limparCalc()">Limpar</button>
+            </div>
+          </div>
+          <div class="c8" style="display:flex;flex-direction:column;gap:14px">
+            <div class="grid g3">
+              <div class="metric-card green"><div class="metric-label">Montante Final</div><div id="c-final" class="metric-value" style="font-size:19px">R$ 0</div></div>
+              <div class="metric-card blue"><div class="metric-label">Total Investido</div><div id="c-total" class="metric-value" style="font-size:19px">R$ 0</div></div>
+              <div class="metric-card amber"><div class="metric-label">Lucro em Juros</div><div id="c-lucro" class="metric-value" style="font-size:19px">R$ 0</div></div>
+            </div>
+            <div class="card" style="flex:1"><div class="card-title" style="margin-bottom:12px">Evolução da Simulação</div><canvas id="calcChart" height="190"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 4: RESUMO ANUAL -->
+      <div id="tab-4" class="tab-panel">
+        <div class="section-header"><div><div class="section-title">Resumo Anual</div><div class="section-sub">Visão consolidada ano a ano</div></div></div>
+        <div class="grid g12">
+          <div class="c4" style="display:flex;flex-direction:column;gap:12px">
+            <div class="card card-sm"><div class="metric-label">Patrimônio Final</div><div id="ra-patrimonio" class="info-box-val" style="margin-top:5px">R$ 0</div></div>
+            <div class="card card-sm"><div class="metric-label">Aportes Totais</div><div id="ra-aportes" class="info-box-val" style="margin-top:5px">R$ 0</div></div>
+            <div class="card card-sm"><div class="metric-label">Juros Totais Gerados</div><div id="ra-juros" class="info-box-val" style="margin-top:5px">R$ 0</div></div>
+            <div class="card card-sm"><div class="metric-label">Multiplicador do Capital</div><div id="ra-mult" class="info-box-val" style="margin-top:5px">0×</div></div>
+          </div>
+          <div class="c8 card"><div class="card-title" style="margin-bottom:12px">Saldo Final por Ano</div><canvas id="annualChart" height="120"></canvas></div>
+          <div class="c12 card" style="padding:0">
+            <div class="table-wrap" style="border:none;max-height:340px">
+              <table>
+                <thead><tr><th>Ano</th><th class="r">Aportes do Ano</th><th class="r">Juros do Ano</th><th class="r">Saldo Final</th><th class="r">Crescimento</th></tr></thead>
+                <tbody id="tabela-resumo-anual"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 5: DISTRIBUIÇÃO -->
+      <div id="tab-5" class="tab-panel">
+        <div class="section-header"><div><div class="section-title">Distribuição da Carteira</div><div class="section-sub">Defina como seu aporte será dividido por perfil de risco</div></div></div>
+        <div class="grid g12">
+          <div class="c5 card">
+            <div class="card-title" style="margin-bottom:18px">Alocação por Perfil</div>
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <span style="font-size:13px;font-weight:600;color:var(--blue)">🛡️ Segurança</span>
+                  <span id="seg-texto" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text)">R$ 400</span>
+                </div>
+                <input id="seg-val" type="range" min="0" max="10000" step="50" value="400" oninput="updateAll()">
+                <div id="seg-pct" style="font-size:11px;color:var(--text-3);margin-top:4px">0%</div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <span style="font-size:13px;font-weight:600;color:var(--accent)">📈 Crescimento</span>
+                  <span id="cresc-texto" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text)">R$ 600</span>
+                </div>
+                <input id="cresc-val" type="range" min="0" max="10000" step="50" value="600" oninput="updateAll()">
+                <div id="cresc-pct" style="font-size:11px;color:var(--text-3);margin-top:4px">0%</div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                  <span style="font-size:13px;font-weight:600;color:var(--amber)">⚡ Agressivo</span>
+                  <span id="agress-texto" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text)">R$ 300</span>
+                </div>
+                <input id="agress-val" type="range" min="0" max="10000" step="50" value="300" oninput="updateAll()">
+                <div id="agress-pct" style="font-size:11px;color:var(--text-3);margin-top:4px">0%</div>
+              </div>
+              <div class="divider" style="margin:4px 0"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:13px;color:var(--text-2)">Total distribuído</span>
+                <span id="total-dist" style="font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--text)">R$ 1.300</span>
+              </div>
+            </div>
+          </div>
+          <div class="c7 card">
+            <div class="card-title" style="margin-bottom:12px">Visualização da Carteira</div>
+            <canvas id="distributionChart" height="190"></canvas>
+            <div class="grid g3" style="margin-top:14px">
+              <div class="info-box"><div class="info-box-label" style="color:var(--blue)">Segurança</div><div id="seg-percent" class="info-box-val">0%</div></div>
+              <div class="info-box"><div class="info-box-label" style="color:var(--accent)">Crescimento</div><div id="cresc-percent" class="info-box-val">0%</div></div>
+              <div class="info-box"><div class="info-box-label" style="color:var(--amber)">Agressivo</div><div id="agress-percent" class="info-box-val">0%</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 6: METAS -->
+      <div id="tab-6" class="tab-panel">
+        <div class="section-header">
+          <div><div class="section-title">Metas Financeiras</div><div class="section-sub">Acompanhe o progresso de cada objetivo</div></div>
+        </div>
+        <div class="add-goal-form" style="margin-bottom:18px">
+          <div class="form-group">
+            <label class="field-label">Nome da Meta</label>
+            <input id="goal-nome" class="field-input" type="text" placeholder="Ex: Casa Própria" style="font-size:13px">
+          </div>
+          <div class="form-group" style="max-width:180px">
+            <label class="field-label">Valor Alvo (R$)</label>
+            <input id="goal-valor" class="field-input" type="number" placeholder="200000" min="1" style="font-size:13px">
+          </div>
+          <div class="form-group" style="max-width:160px">
+            <label class="field-label">Poupado até hoje (R$)</label>
+            <input id="goal-poupado" class="field-input" type="number" placeholder="0" min="0" style="font-size:13px">
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="addGoal()" style="flex-shrink:0">+ Adicionar Meta</button>
+        </div>
+        <div id="goals-container" class="grid g3"></div>
+        <div style="margin-top:16px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);font-size:12px;color:var(--text-3);display:flex;gap:20px;flex-wrap:wrap">
+          <span>📊 <strong style="color:var(--text)">Barra de progresso:</strong> Porcentagem do patrimônio projetado em relação ao valor da meta</span>
+          <span style="color:var(--text-3)">🟢 Atingida &nbsp; 🟡 Acima de 50% &nbsp; 🔵 Em progresso</span>
+        </div>
+      </div>
+
+      <!-- ABA 7: HISTÓRICO REAL -->
+      <div id="tab-7" class="tab-panel">
+        <div class="section-header"><div><div class="section-title">Histórico Real de Aportes</div><div class="section-sub">Registre cada investimento realizado</div></div></div>
+        <div class="grid g12" style="margin-bottom:14px">
+          <div class="c4 card">
+            <div class="card-title" style="margin-bottom:16px">Registrar Novo Aporte</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div><label class="field-label">Data</label><input id="r-data" class="field-input" type="date" style="font-size:13px"></div>
+              <div><label class="field-label">Valor (R$)</label><input id="r-valor" class="field-input" type="number" placeholder="0.00" min="0" step="0.01" style="font-size:13px"></div>
+              <div>
+                <label class="field-label">Tipo</label>
+                <select id="r-tipo" class="field-input" style="font-size:13px">
+                  <option>Segurança</option>
+                  <option>Crescimento</option>
+                  <option>Agressivo</option>
+                </select>
+              </div>
+              <div><label class="field-label">Observação</label><input id="r-obs" class="field-input" type="text" placeholder="Opcional..." style="font-size:13px"></div>
+              <button class="btn btn-primary btn-full btn-lg" onclick="addRealAporte()">✅ Registrar Aporte</button>
+            </div>
+          </div>
+          <div class="c8" style="display:flex;flex-direction:column;gap:14px">
+            <div class="grid g3">
+              <div class="metric-card green"><div class="metric-label">Total Aportado</div><div id="hist-total" class="metric-value" style="font-size:19px">R$ 0</div></div>
+              <div class="metric-card blue"><div class="metric-label">Qtd. Aportes</div><div id="hist-count" class="metric-value" style="font-size:19px">0</div></div>
+              <div class="metric-card amber"><div class="metric-label">Maior Aporte</div><div id="hist-maior" class="metric-value" style="font-size:19px">R$ 0</div></div>
+            </div>
+            <div class="card" style="padding:0;flex:1">
+              <div class="table-wrap" style="border:none;max-height:360px">
+                <table>
+                  <thead><tr><th>Data</th><th class="r">Valor</th><th>Tipo</th><th>Observação</th><th></th></tr></thead>
+                  <tbody id="tabela-historico"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 8: APRENDA -->
+      <div id="tab-8" class="tab-panel">
+        <div class="section-header"><div><div class="section-title">📚 Educação Financeira</div><div class="section-sub">Clique em qualquer card para aprender</div></div></div>
+        <div class="learn-grid">
+          <div class="learn-card" onclick="abrirModal('tesouro')"><div class="learn-icon">🏦</div><div class="learn-title">Tesouro Direto</div><div class="learn-sub">Títulos públicos</div><div class="risk-tag baixo">Risco Baixo</div></div>
+          <div class="learn-card" onclick="abrirModal('cdb')"><div class="learn-icon">💳</div><div class="learn-title">CDB</div><div class="learn-sub">Renda fixa bancária</div><div class="risk-tag baixo">Risco Baixo</div></div>
+          <div class="learn-card" onclick="abrirModal('lci')"><div class="learn-icon">🌿</div><div class="learn-title">LCI e LCA</div><div class="learn-sub">Isento de IR</div><div class="risk-tag baixo">Risco Baixo</div></div>
+          <div class="learn-card" onclick="abrirModal('fii')"><div class="learn-icon">🏢</div><div class="learn-title">FIIs</div><div class="learn-sub">Renda passiva</div><div class="risk-tag medio">Risco Médio</div></div>
+          <div class="learn-card" onclick="abrirModal('juros')"><div class="learn-icon">📈</div><div class="learn-title">Juros Compostos</div><div class="learn-sub">A 8ª maravilha</div><div class="risk-tag baixo">Conceito</div></div>
+          <div class="learn-card" onclick="abrirModal('inflacao')"><div class="learn-icon">📉</div><div class="learn-title">Inflação</div><div class="learn-sub">Proteja seu poder</div><div class="risk-tag baixo">Conceito</div></div>
+          <div class="learn-card" onclick="abrirModal('regra4')"><div class="learn-icon">🎯</div><div class="learn-title">Regra dos 4%</div><div class="learn-sub">Aposentadoria</div><div class="risk-tag baixo">Estratégia</div></div>
+          <div class="learn-card" onclick="abrirModal('erros')"><div class="learn-icon">🚫</div><div class="learn-title">7 Erros Comuns</div><div class="learn-sub">Evite armadilhas</div><div class="risk-tag baixo">Dicas</div></div>
+        </div>
+      </div>
+
+      <!-- ABA 9: CARTEIRA IDEAL -->
+      <div id="tab-9" class="tab-panel">
+        <div class="section-header">
+          <div><div class="section-title">🛡️ Carteira Ideal Conservadora</div><div class="section-sub">Distribuição sugerida para perfil conservador</div></div>
+          <button class="btn btn-primary" onclick="aplicarCarteira()">Aplicar à minha carteira</button>
+        </div>
+        <div class="grid g12">
+          <div class="c8 card">
+            <div class="card-title" style="margin-bottom:4px">Distribuição Recomendada</div>
+            <div class="card-sub" style="margin-bottom:16px">Aporte de referência: <strong id="cart-aporte-ref" style="color:var(--accent)">R$ 0</strong></div>
+            <div id="carteira-rows"></div>
+            <div class="divider" style="margin:16px 0"></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-2)">
+              <span>🛡️ Renda Fixa: <strong id="cart-rf" style="color:var(--text)">90%</strong></span>
+              <span>📊 Renda Variável: <strong id="cart-rv" style="color:var(--text)">10%</strong></span>
+              <span>Total: <strong id="cart-total" style="color:var(--accent)">R$ 0</strong></span>
+            </div>
+          </div>
+          <div class="c4 card">
+            <div class="card-title" style="margin-bottom:12px">Visualização</div>
+            <canvas id="carteiraChart" height="240"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 10: CONQUISTAS -->
+      <div id="tab-10" class="tab-panel">
+        <div class="section-header"><div><div class="section-title">🏆 Conquistas</div><div class="section-sub">Desbloqueie conquistas conforme avança</div></div></div>
+        <div id="conquistas-container" class="grid g2"></div>
+      </div>
+
+      <!-- ABA 11: MÊS ATUAL -->
+      <div id="tab-11" class="tab-panel">
+        <div class="section-header">
+          <div><div class="section-title">📆 Mês Atual</div><div id="mes-ref" class="section-sub">—</div></div>
+        </div>
+        <div id="mes-status-alert" class="mes-alert danger" style="margin-bottom:14px">
+          <div class="mes-alert-icon">⚠️</div>
+          <div><div id="mes-alert-text" class="mes-alert-text">Carregando...</div><div id="mes-alert-sub" class="mes-alert-sub"></div></div>
+        </div>
+        <div class="grid g12">
+          <div class="c4" style="display:flex;flex-direction:column;gap:12px">
+            <div class="metric-card green"><div class="metric-label">Aportado no Mês</div><div id="mes-aportado" class="metric-value" style="font-size:19px">R$ 0</div></div>
+            <div class="metric-card amber"><div class="metric-label">Meta Mensal</div><div id="mes-meta" class="metric-value" style="font-size:19px">R$ 0</div></div>
+            <div class="metric-card purple"><div class="metric-label">Diferença</div><div id="mes-diff" class="metric-value" style="font-size:19px">R$ 0</div><div id="mes-diff-sub" class="metric-sub">—</div></div>
+          </div>
+          <div class="c8" style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:4px">Progresso do Mês</div>
+              <div class="progress-track" style="margin-top:12px;height:12px"><div id="mes-progress-bar" class="progress-fill" style="width:0%"></div></div>
+              <div id="mes-progress-text" class="metric-sub" style="margin-top:8px">0% da meta mensal</div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px">Aportes deste Mês</div>
+              <div class="table-wrap" style="max-height:220px">
+                <table>
+                  <thead><tr><th>Data</th><th class="r">Valor</th><th>Tipo</th><th>Observação</th></tr></thead>
+                  <tbody id="mes-tabela"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card card-sm" style="background:var(--accent-dim);border-color:rgba(0,212,160,.2)">
+              <div class="metric-label" style="color:var(--accent)">💡 Lembre-se</div>
+              <div style="font-size:13px;color:var(--text-2);margin-top:8px;line-height:1.6">
+                A consistência nos aportes é mais importante que o valor. Mesmo meses difíceis, tente aportar algo — até R$ 100 mantém o hábito e os juros compostos trabalhando para você.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<div id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ESTADO GLOBAL */
+const STORAGE_KEY = 'investpro_v3';
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('r-data').value = today;
+
+let modoApp = 'online';
+let usuarioNome = '';
+let modoLogin = 'login';
+
+let dados = {
+  idadeAtual: 30, idadeApos: 48, aporteMensal: 1300, taxaAnual: 10, patrimonioInicial: 0,
+  metaPrincipal: 1000000, inflacao: 4.5, seg: 400, cresc: 600, agress: 300,
+  metas: [
+    { id: 1, nome: 'Casa Própria', valor: 200000, poupado: 0 },
+    { id: 2, nome: 'Carro', valor: 30000, poupado: 0 },
+    { id: 3, nome: 'Aposentadoria', valor: 1000000, poupado: 0 }
+  ],
+  realAportes: []
+};
+
+let charts = {};
+const nf = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const fmt = v => nf.format(Number(v) || 0);
+const safe = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+const taxaM = () => safe(dados.taxaAnual) / 12 / 100;
+
+window.addEventListener('DOMContentLoaded', () => {
+  const firebaseDisponivel = !!window._fb;
+  if (!firebaseDisponivel) {
+    document.getElementById('firebase-notice').classList.add('show');
+    const btnOnline = document.getElementById('btn-mode-online');
+    btnOnline.disabled = true;
+    btnOnline.style.opacity = '0.4';
+    btnOnline.title = 'Firebase não configurado';
+    selecionarModo('offline');
+  } else {
+    selecionarModo('online');
+  }
+});
+
+function selecionarModo(modo) {
+  modoApp = modo;
+  const btnOnline = document.getElementById('btn-mode-online');
+  const btnOffline = document.getElementById('btn-mode-offline');
+  const offlineNotice = document.getElementById('offline-notice');
+  const camposOnline = document.getElementById('campos-online');
+  const loginTabsWrap = document.getElementById('login-tabs-wrap');
+  const offlineNome = document.getElementById('offline-nome-field');
+  const btnAcao = document.getElementById('login-btn-acao');
+  const loginTitulo = document.getElementById('login-titulo');
+  const loginSub = document.getElementById('login-subtitulo');
+  const erro = document.getElementById('login-erro');
+  const sucesso = document.getElementById('login-sucesso');
+
+  erro.style.display = 'none';
+  sucesso.style.display = 'none';
+
+  btnOnline.className = 'mode-btn' + (modo === 'online' ? ' active-online' : '');
+  btnOffline.className = 'mode-btn' + (modo === 'offline' ? ' active-offline' : '');
+
+  if (modo === 'offline') {
+    offlineNotice.classList.add('show');
+    camposOnline.style.display = 'none';
+    loginTabsWrap.style.display = 'none';
+    offlineNome.style.display = 'block';
+    btnAcao.className = 'login-btn offline-style';
+    btnAcao.textContent = '💻 Entrar em Modo Offline';
+    loginTitulo.textContent = 'Modo Offline 💻';
+    loginSub.textContent = 'Seus dados ficam salvos neste navegador. Não é necessário internet.';
+  } else {
+    offlineNotice.classList.remove('show');
+    camposOnline.style.display = 'block';
+    loginTabsWrap.style.display = 'flex';
+    offlineNome.style.display = 'none';
+    btnAcao.className = 'login-btn';
+    btnAcao.textContent = modoLogin === 'login' ? 'Entrar' : 'Criar Conta';
+    loginTitulo.textContent = modoLogin === 'login' ? 'Bem-vindo de volta 👋' : 'Criar nova conta 🚀';
+    loginSub.textContent = modoLogin === 'login'
+      ? 'Entre com sua conta para acessar seus dados na nuvem.'
+      : 'Preencha os dados abaixo para criar sua conta.';
+    document.getElementById('confirmar-senha-field').style.display = modoLogin === 'cadastro' ? 'block' : 'none';
+    document.getElementById('link-esqueceu').style.display = modoLogin === 'login' ? 'block' : 'none';
+  }
+}
+
+function trocarTelaLogin(modo) {
+  modoLogin = modo;
+  const tabLogin = document.getElementById('tab-login-btn');
+  const tabCadastro = document.getElementById('tab-cadastro-btn');
+  const btnAcao = document.getElementById('login-btn-acao');
+  const erro = document.getElementById('login-erro');
+  const sucesso = document.getElementById('login-sucesso');
+  const confirmar = document.getElementById('confirmar-senha-field');
+  const linkEsqueceu = document.getElementById('link-esqueceu');
+  const loginTitulo = document.getElementById('login-titulo');
+  const loginSub = document.getElementById('login-subtitulo');
+
+  tabLogin.classList.toggle('active', modo === 'login');
+  tabCadastro.classList.toggle('active', modo === 'cadastro');
+  btnAcao.textContent = modo === 'login' ? 'Entrar' : 'Criar Conta';
+  confirmar.style.display = modo === 'cadastro' ? 'block' : 'none';
+  linkEsqueceu.style.display = modo === 'login' ? 'block' : 'none';
+  loginTitulo.textContent = modo === 'login' ? 'Bem-vindo de volta 👋' : 'Criar nova conta 🚀';
+  loginSub.textContent = modo === 'login'
+    ? 'Entre com sua conta para acessar seus dados na nuvem.'
+    : 'Preencha os dados abaixo para criar sua conta no InvestPro.';
+  erro.style.display = 'none';
+  sucesso.style.display = 'none';
+}
+
+function toggleSenha() {
+  const c = document.getElementById('login-senha');
+  c.type = c.type === 'password' ? 'text' : 'password';
+}
+
+function toggleSenha2() {
+  const c = document.getElementById('login-senha2');
+  c.type = c.type === 'password' ? 'text' : 'password';
+}
+
+async function esqueceuSenha() {
+  const email = document.getElementById('login-email').value.trim();
+  const erro = document.getElementById('login-erro');
+  const sucesso = document.getElementById('login-sucesso');
+
+  if (!email) {
+    erro.textContent = '❌ Digite seu e-mail antes de redefinir a senha.';
+    erro.style.display = 'block';
+    return;
+  }
+  if (!window._fb) return;
+
+  try {
+    await window._fb.sendPasswordResetEmail(window._fb.auth, email);
+    sucesso.textContent = '✅ E-mail de redefinição enviado! Verifique sua caixa de entrada.';
+    sucesso.style.display = 'block';
+    erro.style.display = 'none';
+  } catch (e) {
+    let msg = '❌ Não foi possível enviar o e-mail de redefinição.';
+    if (e.code === 'auth/user-not-found') msg = '❌ E-mail não encontrado.';
+    if (e.code === 'auth/invalid-email') msg = '❌ E-mail inválido.';
+    erro.textContent = msg;
+    erro.style.display = 'block';
+  }
+}
+
+async function fazerLogin() {
+  if (modoApp === 'offline') { entrarModoOffline(); return; }
+  const email = document.getElementById('login-email').value.trim();
+  const senha = document.getElementById('login-senha').value;
+  const senha2 = document.getElementById('login-senha2').value;
+  const erro = document.getElementById('login-erro');
+  const btn = document.getElementById('login-btn-acao');
+
+  erro.style.display = 'none';
+
+  if (!email || !senha) {
+    erro.textContent = '❌ Preencha e-mail e senha.';
+    erro.style.display = 'block';
+    return;
+  }
+
+  if (modoLogin === 'cadastro') {
+    if (senha.length < 6) {
+      erro.textContent = '❌ A senha precisa ter no mínimo 6 caracteres.';
+      erro.style.display = 'block';
+      return;
+    }
+    if (senha !== senha2) {
+      erro.textContent = '❌ As senhas não conferem. Verifique e tente novamente.';
+      erro.style.display = 'block';
+      return;
+    }
+  }
+
+  if (!window._fb) { entrarModoOffline(); return; }
+
+  btn.textContent = '⏳ Aguarde...';
+  btn.classList.add('loading');
+
+  const { auth, signInWithEmailAndPassword, createUserWithEmailAndPassword } = window._fb;
+
+  try {
+    if (modoLogin === 'login') {
+      await signInWithEmailAndPassword(auth, email, senha);
+    } else {
+      await createUserWithEmailAndPassword(auth, email, senha);
+    }
+  } catch (e) {
+    btn.textContent = modoLogin === 'login' ? 'Entrar' : 'Criar Conta';
+    btn.classList.remove('loading');
+
+    let msg = '❌ Erro ao autenticar. Verifique seus dados.';
+    if (e.code === 'auth/wrong-password') msg = '❌ Senha incorreta.';
+    if (e.code === 'auth/user-not-found') msg = '❌ E-mail não encontrado.';
+    if (e.code === 'auth/email-already-in-use') msg = '❌ Este e-mail já possui uma conta. Use a aba "Entrar".';
+    if (e.code === 'auth/weak-password') msg = '❌ Senha muito fraca (mínimo 6 caracteres).';
+    if (e.code === 'auth/invalid-email') msg = '❌ E-mail inválido.';
+    if (e.code === 'auth/invalid-credential') msg = '❌ E-mail ou senha incorretos.';
+    if (e.code === 'auth/too-many-requests') msg = '❌ Muitas tentativas. Tente novamente em breve.';
+    if (e.code === 'auth/network-request-failed') msg = '❌ Sem conexão com a internet.';
+
+    erro.textContent = msg;
+    erro.style.display = 'block';
+  }
+}
+
+function entrarModoOffline() {
+  modoApp = 'offline';
+  usuarioNome = document.getElementById('offline-nome')?.value.trim() || 'Usuário';
+
+  const badge = document.getElementById('topbar-mode-badge');
+  if (badge) { badge.className = 'mode-badge offline'; badge.innerHTML = '<span class="dot"></span><span>Offline</span>'; }
+
+  const btnSalvar = document.getElementById('btn-salvar');
+  if (btnSalvar) btnSalvar.innerHTML = '💾 <span>Salvar</span>';
+
+  const sidebarBadge = document.getElementById('sidebar-badge');
+  if (sidebarBadge) sidebarBadge.textContent = '💻 Offline ✅';
+
+  document.getElementById('tela-login').style.display = 'none';
+  document.getElementById('app-principal').style.display = 'flex';
+  carregarDadosLocal();
+  iniciarApp();
+  showToast('Modo offline ativo 💻');
+}
+
+function fazerLogout() {
+  if (!confirm('Tem certeza que quer sair?')) return;
+  if (modoApp === 'online' && window._fb) window._fb.signOut(window._fb.auth);
+
+  document.getElementById('app-principal').style.display = 'none';
+  document.getElementById('tela-login').style.display = 'flex';
+
+  const btn = document.getElementById('login-btn-acao');
+  if (btn) { btn.textContent = 'Entrar'; btn.classList.remove('loading'); }
+
+  showToast('Logout realizado!');
+}
+
+window.iniciarListenerAuth = function() {
+  if (!window._fb) return;
+  const { auth, onAuthStateChanged } = window._fb;
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      modoApp = 'online';
+      const badge = document.getElementById('topbar-mode-badge');
+      if (badge) { badge.className = 'mode-badge online'; badge.innerHTML = '<span class="dot"></span><span>Online</span>'; }
+      const sidebarBadge = document.getElementById('sidebar-badge');
+      if (sidebarBadge) sidebarBadge.textContent = '✦ v3.0 Firebase ✅';
+      document.getElementById('tela-login').style.display = 'none';
+      document.getElementById('app-principal').style.display = 'flex';
+      await carregarDadosNuvem(user.uid);
+      iniciarApp();
+      showToast('Bem-vindo ao InvestPro! ☁️');
+    } else {
+      document.getElementById('app-principal').style.display = 'none';
+      document.getElementById('tela-login').style.display = 'flex';
+      const btn = document.getElementById('login-btn-acao');
+      if (btn) { btn.textContent = 'Entrar'; btn.classList.remove('loading'); }
+    }
+  });
+};
+
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = (type === 'success' ? '✅ ' : '❌ ') + msg;
+  t.className = 'show ' + type;
+  setTimeout(() => t.className = '', 2800);
+}
+
+function set(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+function yearsMonths(m) { return { anos: Math.floor(m / 12), meses: m % 12 }; }
+
+const chartDefaults = {
+  responsive: true,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#566070', font: { family: 'DM Sans' } } },
+    y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#566070', font: { family: 'DM Sans' }, callback: v => 'R$ ' + Number(v).toLocaleString('pt-BR') } }
+  }
+};
+
+async function salvarDados() {
+  if (modoApp === 'online' && window._fb) { await salvarNaNuvem(); }
+  else { saveData(); }
+}
+
+async function salvarNaNuvem() {
+  if (!window._fb) { saveData(); return; }
+  const { auth, db, doc, setDoc } = window._fb;
+  const user = auth.currentUser;
+  if (!user) { showToast('Você precisa estar logado para salvar na nuvem.', 'error'); return; }
+  try {
+    await setDoc(doc(db, 'usuarios', user.uid), { dados: JSON.stringify(dados), updatedAt: new Date().toISOString() });
+    showToast('Dados salvos na nuvem! ☁️');
+  } catch (e) {
+    console.error('Erro ao salvar na nuvem:', e);
+    showToast('Erro ao salvar na nuvem.', 'error');
+  }
+}
+
+async function carregarDadosNuvem(uid) {
+  if (!window._fb) { carregarDadosLocal(); return; }
+  const { db, doc, getDoc } = window._fb;
+  try {
+    const snap = await getDoc(doc(db, 'usuarios', uid));
+    if (snap.exists()) {
+      const remoto = JSON.parse(snap.data().dados || '{}');
+      dados = { ...dados, ...remoto };
+      dados.metas = (dados.metas || []).map(m => ({ poupado: 0, ...m }));
+    } else {
+      carregarDadosLocal();
+    }
+  } catch (e) {
+    console.error('Erro ao carregar da nuvem:', e);
+    carregarDadosLocal();
+  }
+}
+
+function saveData(silent = false) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+  if (!silent) showToast('Dados salvos localmente! 💾');
+}
+
+function carregarDadosLocal() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      dados = { ...dados, ...parsed };
+      dados.metas = (dados.metas || []).map(m => ({ poupado: 0, ...m }));
+    } catch (e) { console.warn('Erro ao carregar localStorage:', e); }
+  }
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'investpro3-backup-' + today + '.json';
+  a.click();
+  showToast('Arquivo exportado!');
+}
+
+function triggerImport() { document.getElementById('import-input').click(); }
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      dados = { ...dados, ...JSON.parse(e.target.result) };
+      dados.metas = (dados.metas || []).map(m => ({ poupado: 0, ...m }));
+      hydrateInputs(); updateAll();
+      showToast('Dados importados com sucesso!');
+    } catch { showToast('Arquivo inválido.', 'error'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function resetAll() {
+  if (!confirm('Tem certeza? Todos os dados serão apagados.')) return;
+  dados = {
+    idadeAtual: 30, idadeApos: 48, aporteMensal: 1300, taxaAnual: 10, patrimonioInicial: 0,
+    metaPrincipal: 1000000, inflacao: 4.5, seg: 400, cresc: 600, agress: 300,
+    metas: [
+      { id: 1, nome: 'Casa Própria', valor: 200000, poupado: 0 },
+      { id: 2, nome: 'Carro', valor: 30000, poupado: 0 },
+      { id: 3, nome: 'Aposentadoria', valor: 1000000, poupado: 0 }
+    ],
+    realAportes: []
+  };
+  localStorage.removeItem(STORAGE_KEY);
+  hydrateInputs(); updateAll();
+  showToast('Dados reiniciados.');
+}
+
+function hydrateInputs() {
+  const s = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  s('p-idade-atual', dados.idadeAtual); s('p-idade-apos', dados.idadeApos);
+  s('p-aporte', dados.aporteMensal); s('p-taxa', dados.taxaAnual);
+  s('p-inicial', dados.patrimonioInicial); s('p-meta', dados.metaPrincipal);
+  s('p-inflacao', dados.inflacao); s('seg-val', dados.seg);
+  s('cresc-val', dados.cresc); s('agress-val', dados.agress);
+}
+
+function calcularProjecao() {
+  const meses = Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12);
+  const r = taxaM(), aporte = safe(dados.aporteMensal);
+  let saldo = safe(dados.patrimonioInicial);
+  const linhas = [];
+  for (let i = 1; i <= meses; i++) {
+    const saldoInicial = saldo;
+    const juros = saldoInicial * r;
+    saldo = saldoInicial + juros + aporte;
+    linhas.push({ mes: i, ano: Math.ceil(i / 12), saldoInicial, aporte, juros, saldoFinal: saldo });
+  }
+  return linhas;
+}
+
+function calcularValorFuturo(meses, aporte, inicial) {
+  let fv = safe(inicial);
+  const r = taxaM();
+  for (let i = 0; i < meses; i++) { fv = fv * (1 + r) + safe(aporte); }
+  return Math.max(0, Math.round(fv));
+}
+
+function ajustarInflacao(valor, anos) {
+  const inf = safe(dados.inflacao) / 100;
+  return valor / Math.pow(1 + inf, anos);
+}
+
+function totalReal() { return dados.realAportes.reduce((a, b) => a + safe(b.valor), 0); }
+
+function renderDicas(patrimonio, meses, anos) {
+  const container = document.getElementById('dicas-container');
+  if (!container) return;
+  const dicas = [];
+  const inf = safe(dados.inflacao), taxa = safe(dados.taxaAnual);
+  const aporte = safe(dados.aporteMensal);
+  const meta = safe(dados.metaPrincipal, 1000000);
+  const progresso = meta > 0 ? (patrimonio / meta) * 100 : 0;
+  const patrimonioR = ajustarInflacao(patrimonio, anos);
+  const perdaInf = patrimonio - patrimonioR;
+
+  if (inf > 0 && perdaInf > 1000) dicas.push({ icon: '📉', title: 'Atenção à Inflação', text: `Com inflação de ${inf}%, seu patrimônio de ${fmt(patrimonio)} valerá ${fmt(patrimonioR)} em poder de compra de hoje.` });
+  if (taxa < 6) dicas.push({ icon: '📈', title: 'Taxa abaixo da Selic', text: `Sua taxa de ${taxa}% a.a. pode estar abaixo do esperado. Revise seus investimentos.` });
+  if (progresso >= 100) dicas.push({ icon: '🎉', title: 'Meta Atingida!', text: `Sua projeção já supera a meta de ${fmt(meta)}! Considere aumentar a meta.` });
+  else if (progresso > 50) dicas.push({ icon: '🚀', title: 'Mais da metade do caminho!', text: `Você está a ${progresso.toFixed(0)}% da independência financeira!` });
+  if (aporte < 500) dicas.push({ icon: '💡', title: 'Aporte Abaixo do Ideal', text: `Aumentar R$ 200/mês pode reduzir anos do prazo. Simule na Calculadora!` });
+  if (totalReal() === 0) dicas.push({ icon: '📋', title: 'Registre seu primeiro aporte real!', text: `Vá em Histórico Real e registre quanto você já investiu.` });
+
+  container.innerHTML = dicas.slice(0, 3).map(d => `
+    <div class="dica-box">
+      <div class="dica-icon">${d.icon}</div>
+      <div><div class="dica-title">${d.title}</div><div class="dica-text">${d.text}</div></div>
+    </div>`).join('');
+}
+
+// ✅ CORREÇÃO #1, #3, #5: Meta em 100%, Renda passiva, Validação idade
+function updateAll() {
+  dados.idadeAtual = safe(document.getElementById('p-idade-atual')?.value, dados.idadeAtual);
+  dados.idadeApos = safe(document.getElementById('p-idade-apos')?.value, dados.idadeApos);
+  dados.aporteMensal = safe(document.getElementById('p-aporte')?.value, dados.aporteMensal);
+  dados.taxaAnual = safe(document.getElementById('p-taxa')?.value, dados.taxaAnual);
+  dados.patrimonioInicial = safe(document.getElementById('p-inicial')?.value, dados.patrimonioInicial);
+  dados.metaPrincipal = safe(document.getElementById('p-meta')?.value, dados.metaPrincipal);
+  dados.inflacao = safe(document.getElementById('p-inflacao')?.value, dados.inflacao);
+  dados.seg = safe(document.getElementById('seg-val')?.value, dados.seg);
+  dados.cresc = safe(document.getElementById('cresc-val')?.value, dados.cresc);
+  dados.agress = safe(document.getElementById('agress-val')?.value, dados.agress);
+
+  const ia = safe(dados.idadeAtual), ip = safe(dados.idadeApos);
+  const valMsg = document.getElementById('val-msg');
+  
+  // ✅ CORREÇÃO #5: Validação de idade - retorna corretamente
+  if (ia >= ip) { 
+    valMsg && valMsg.classList.add('show'); 
+    return;
+  }
+  valMsg && valMsg.classList.remove('show');
+
+  const meses = Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12);
+  const anos = meses / 12;
+  
+  // ✅ CORREÇÃO #1: Meta em 100% - valor padrão 1000000 + validação
+  const patrimonio = calcularValorFuturo(meses, dados.aporteMensal, dados.patrimonioInicial);
+  // Cálculo de rentabilidade sobre o capital aportado
+  const totalAportado = dados.patrimonioInicial + dados.aporteMensal * meses;
+  const lucroGerado = patrimonio - totalAportado;
+  const rentabilidade = totalAportado > 0 ? ((lucroGerado / totalAportado) * 100) : 0;
+  const meta = safe(dados.metaPrincipal, 1000000);
+  const progresso = meta > 0 ? Math.min(100, (patrimonio / meta) * 100) : 0;
+  
+  const taxaMensal = taxaM();
+  const patrimonioReal = ajustarInflacao(patrimonio, anos);
+  
+  // ✅ CORREÇÃO #3: Renda passiva não-negativa
+  const rendaPassiva = Math.max(0, patrimonio * 0.04 / 12);
+
+  set('d-patrimonio', fmt(patrimonio));
+  set('d-total-real', fmt(totalReal()));
+  set('d-aporte', fmt(dados.aporteMensal));
+  set('d-aporte-anual', fmt(dados.aporteMensal * 12) + ' por ano');
+  set('d-taxa-m', (taxaMensal * 100).toFixed(3) + '%');
+  set('d-taxa-sub', 'Taxa anual: ' + dados.taxaAnual + '%');
+
+  const pb = document.getElementById('d-progress-bar');
+  if (pb) pb.style.width = progresso.toFixed(1) + '%';
+  set('d-progress-text', progresso.toFixed(1) + '% concluído');
+  set('d-meta-val', fmt(meta));
+  set('d-falta', 'Falta ' + fmt(Math.max(0, meta - patrimonio)));
+
+  const ym = yearsMonths(meses);
+  const tempoStr = ym.anos + (ym.anos === 1 ? ' ano' : ' anos') + ' e ' + ym.meses + (ym.meses === 1 ? ' mês' : ' meses');
+  set('d-tempo', tempoStr);
+  set('d-tempo-sub', 'Chegará à meta com ' + dados.idadeApos + ' anos');
+  set('d-rentab-badge', '+' + rentabilidade.toFixed(0) + '% sobre o capital');
+
+  set('p-meses', meses);
+  set('p-projetado', fmt(patrimonio));
+  set('p-projetado-real', fmt(patrimonioReal));
+  set('p-renda-passiva', fmt(rendaPassiva));
+
+  const total = dados.seg + dados.cresc + dados.agress || 1;
+  const segP = total > 0 ? ((dados.seg / total) * 100).toFixed(0) : 0;
+  const crescP = total > 0 ? ((dados.cresc / total) * 100).toFixed(0) : 0;
+  const agrP = total > 0 ? ((dados.agress / total) * 100).toFixed(0) : 0;
+
+  set('seg-texto', fmt(dados.seg));
+  set('cresc-texto', fmt(dados.cresc));
+  set('agress-texto', fmt(dados.agress));
+  set('total-dist', fmt(dados.seg + dados.cresc + dados.agress));
+  set('seg-pct', segP + '% do total');
+  set('cresc-pct', crescP + '% do total');
+  set('agress-pct', agrP + '% do total');
+  set('seg-percent', segP + '%');
+  set('cresc-percent', crescP + '%');
+  set('agress-percent', agrP + '%');
+
+  const s = dados.realAportes.length;
+  set('streak-count', s);
+  set('streak-msg', motivMsg(s));
+
+  const ra = dados.realAportes;
+  set('hist-total', fmt(totalReal()));
+  set('hist-count', ra.length);
+  set('hist-maior', fmt(ra.length > 0 ? Math.max(...ra.map(x => x.valor)) : 0));
+
+  renderCarteiraIdeal();
+  renderDicas(patrimonio, meses, anos);
+  renderMesAtual();
+  renderConquistas(patrimonio, totalReal(), s);
+  renderDashboardCharts(meses);
+  renderDistributionChart();
+  renderProjecaoTabela();
+
+  saveData(true);
+}
+
+function motivMsg(n) {
+  if (n === 0) return 'Registre seu primeiro aporte!';
+  if (n < 3) return '🌱 Começando a jornada!';
+  if (n < 6) return '🔥 Criando o hábito!';
+  if (n < 12) return '⚡ Mantendo a consistência!';
+  if (n < 24) return '💎 Investidor disciplinado!';
+  return '👑 Mestre da consistência!';
+}
+
+function renderDashboardCharts(meses) {
+  const labels = [], valores = [], investido = [];
+  const r = taxaM();
+  let saldo = dados.patrimonioInicial, totalInv = dados.patrimonioInicial;
+
+  for (let i = 1; i <= meses; i++) {
+    saldo = saldo * (1 + r) + dados.aporteMensal;
+    totalInv += dados.aporteMensal;
+    if (i % 12 === 0 || i === meses) {
+      labels.push('Ano ' + Math.ceil(i / 12));
+      valores.push(Math.round(saldo));
+      investido.push(Math.round(totalInv));
+    }
+  }
+
+  destroyChart('patrimonioChart');
+  const pc = document.getElementById('patrimonioChart');
+  if (pc) charts.patrimonioChart = new Chart(pc, {
+    type: 'line',
+    data: { labels, datasets: [{ label: 'Patrimônio', data: valores, borderColor: '#00d4a0', backgroundColor: 'rgba(0,212,160,0.08)', fill: true, tension: 0.4, pointRadius: 3, pointBackgroundColor: '#00d4a0' }] },
+    options: { ...chartDefaults }
+  });
+
+  destroyChart('comparativeChart');
+  const cc = document.getElementById('comparativeChart');
+  if (cc) charts.comparativeChart = new Chart(cc, {
+    type: 'line',
+    data: { labels, datasets: [
+      { label: 'Patrimônio', data: valores, borderColor: '#00d4a0', backgroundColor: 'rgba(0,212,160,0.08)', fill: true, tension: 0.4, pointRadius: 2 },
+      { label: 'Total Investido', data: investido, borderColor: '#4da6ff', backgroundColor: 'rgba(77,166,255,0.06)', fill: true, tension: 0.4, pointRadius: 2 }
+    ]},
+    options: { ...chartDefaults, plugins: { legend: { display: true, labels: { color: '#8896aa', font: { family: 'DM Sans' } } } } }
+  });
+
+  destroyChart('pieChart');
+  const pie = document.getElementById('pieChart');
+  if (pie) charts.pieChart = new Chart(pie, {
+    type: 'doughnut',
+    data: { labels: ['Segurança', 'Crescimento', 'Agressivo'], datasets: [{ data: [dados.seg, dados.cresc, dados.agress], backgroundColor: ['#4da6ff', '#00d4a0', '#ffb347'], borderWidth: 0, hoverOffset: 8 }] },
+    options: { responsive: true, cutout: '68%', plugins: { legend: { position: 'bottom', labels: { color: '#8896aa', font: { family: 'DM Sans', size: 12 }, padding: 14 } } } }
+  });
+}
+
+// ✅ CORREÇÃO #6: Destruir gráficos com segurança
+function destroyChart(n) { 
+  try {
+    if (charts[n]) { 
+      charts[n].destroy(); 
+      charts[n] = null; 
+    }
+  } catch (e) {
+    console.warn('Erro ao destruir gráfico:', n);
+  }
+}
+
+function renderDistributionChart() {
+  destroyChart('distributionChart');
+  const ctx = document.getElementById('distributionChart');
+  if (!ctx) return;
+  charts.distributionChart = new Chart(ctx, {
+    type: 'bar',
+    data: { labels: ['🛡️ Segurança', '📈 Crescimento', '⚡ Agressivo'],
+      datasets: [{ data: [dados.seg, dados.cresc, dados.agress], backgroundColor: ['rgba(77,166,255,.25)', 'rgba(0,212,160,.25)', 'rgba(255,179,71,.25)'], borderColor: ['#4da6ff', '#00d4a0', '#ffb347'], borderWidth: 2, borderRadius: 8 }] },
+    options: { ...chartDefaults, scales: { x: { grid: { display: false }, ticks: { color: '#8896aa', font: { family: 'DM Sans' } } }, y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#566070', callback: v => 'R$ ' + v.toLocaleString('pt-BR') } } } }
+  });
+}
+
+function renderProjecaoTabela() {
+  const tbody = document.getElementById('tabela-projecao');
+  if (!tbody) return;
+  const linhas = calcularProjecao();
+  tbody.innerHTML = linhas.map(l => `
+    <tr>
+      <td>${l.mes}</td><td>${l.ano}º</td>
+      <td class="r mono">${fmt(l.saldoInicial)}</td>
+      <td class="r">${fmt(l.aporte)}</td>
+      <td class="r" style="color:var(--accent)">${fmt(l.juros)}</td>
+      <td class="r mono" style="color:var(--text)">${fmt(l.saldoFinal)}</td>
+    </tr>`).join('');
+}
+
+function renderResumoAnual() {
+  const linhas = calcularProjecao();
+  const anual = {};
+  linhas.forEach(l => {
+    if (!anual[l.ano]) anual[l.ano] = { aportes: 0, juros: 0, saldoFinal: 0 };
+    anual[l.ano].aportes += l.aporte;
+    anual[l.ano].juros += l.juros;
+    anual[l.ano].saldoFinal = l.saldoFinal;
+  });
+  const anos = Object.keys(anual).map(Number).sort((a, b) => a - b);
+  const tbody = document.getElementById('tabela-resumo-anual');
+  if (tbody) {
+    let prevSaldo = dados.patrimonioInicial;
+    tbody.innerHTML = anos.map(a => {
+      const d = anual[a];
+      const cresc = prevSaldo > 0 ? ((d.saldoFinal / prevSaldo - 1) * 100).toFixed(1) : '—';
+      prevSaldo = d.saldoFinal;
+      return `<tr><td>${a}º ano</td><td class="r">${fmt(d.aportes)}</td><td class="r" style="color:var(--accent)">${fmt(d.juros)}</td><td class="r mono">${fmt(d.saldoFinal)}</td><td class="r"><span class="tag tag-green">+${cresc}%</span></td></tr>`;
+    }).join('');
+  }
+  const totalAp = linhas.reduce((s, l) => s + l.aporte, 0);
+  const totalJuros = linhas.reduce((s, l) => s + l.juros, 0);
+  const saldoFinal = linhas.length > 0 ? linhas[linhas.length - 1].saldoFinal : 0;
+  const mult = totalAp > 0 ? (saldoFinal / totalAp).toFixed(1) : '0';
+  set('ra-patrimonio', fmt(saldoFinal)); set('ra-aportes', fmt(totalAp));
+  set('ra-juros', fmt(totalJuros)); set('ra-mult', mult + '×');
+
+  destroyChart('annualChart');
+  const ctx = document.getElementById('annualChart');
+  if (ctx) charts.annualChart = new Chart(ctx, {
+    type: 'bar',
+    data: { labels: anos.map(a => a + 'º'), datasets: [{ label: 'Saldo Final', data: anos.map(a => anual[a].saldoFinal), backgroundColor: 'rgba(0,212,160,0.2)', borderColor: '#00d4a0', borderWidth: 2, borderRadius: 6 }] },
+    options: { ...chartDefaults }
+  });
+}
+
+function calcular() {
+  const inicial = safe(document.getElementById('c-inicial')?.value);
+  const aporte = safe(document.getElementById('c-aporte')?.value);
+  const taxa = safe(document.getElementById('c-taxa')?.value);
+  const meses = Math.max(1, safe(document.getElementById('c-meses')?.value, 12));
+  const r = taxa / 12 / 100;
+
+  let saldo = inicial;
+  const labels = ['Início'], valores = [saldo];
+  for (let i = 1; i <= meses; i++) {
+    saldo = saldo * (1 + r) + aporte;
+    if (i % Math.max(1, Math.floor(meses / 24)) === 0 || i === meses) { labels.push('M' + i); valores.push(Math.round(saldo)); }
+  }
+  const totalInv = inicial + aporte * meses;
+  const lucro = saldo - totalInv;
+  set('c-final', fmt(saldo)); set('c-total', fmt(totalInv)); set('c-lucro', fmt(lucro));
+
+  destroyChart('calcChart');
+  const ctx = document.getElementById('calcChart');
+  if (ctx) charts.calcChart = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: [{ data: valores, borderColor: '#00d4a0', backgroundColor: 'rgba(0,212,160,0.1)', fill: true, tension: 0.35, pointRadius: 2 }] },
+    options: { ...chartDefaults }
+  });
+}
+
+function limparCalc() {
+  ['c-inicial','c-aporte','c-taxa','c-meses'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  ['c-final','c-total','c-lucro'].forEach(id => set(id, 'R$ 0'));
+  destroyChart('calcChart');
+}
+
+function addRealAporte() {
+  const data = document.getElementById('r-data')?.value;
+  const valor = safe(document.getElementById('r-valor')?.value);
+  const tipo = document.getElementById('r-tipo')?.value;
+  const obs = document.getElementById('r-obs')?.value || '';
+
+  if (!data || valor <= 0) { showToast('Preencha data e valor corretamente.', 'error'); return; }
+  dados.realAportes.unshift({ id: Date.now(), date: data, valor, tipo, obs });
+  document.getElementById('r-obs').value = '';
+  renderHistorico(); updateAll();
+  showToast('Aporte registrado com sucesso!');
+}
+
+function deleteRealAporte(id) {
+  if (!confirm('Excluir este aporte?')) return;
+  dados.realAportes = dados.realAportes.filter(i => i.id !== id);
+  renderHistorico(); updateAll();
+  showToast('Aporte removido.');
+}
+
+function renderHistorico() {
+  const tbody = document.getElementById('tabela-historico');
+  if (!tbody) return;
+  if (dados.realAportes.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:32px">Nenhum aporte registrado ainda.</td></tr>`;
+    return;
+  }
+  const tagClass = t => t === 'Segurança' ? 'tag-blue' : t === 'Crescimento' ? 'tag-green' : 'tag-amber';
+  tbody.innerHTML = dados.realAportes.map(it => `
+    <tr>
+      <td>${new Date(it.date + 'T00:00:00').toLocaleDateString('pt-BR')}</td>
+      <td class="r mono">${fmt(it.valor)}</td>
+      <td><span class="tag ${tagClass(it.tipo)}">${it.tipo}</span></td>
+      <td style="color:var(--text-3)">${it.obs || '—'}</td>
+      <td style="text-align:right"><button onclick="deleteRealAporte(${it.id})" class="btn btn-danger" style="padding:4px 10px;font-size:12px">🗑</button></td>
+    </tr>`).join('');
+}
+
+// ✅ CORREÇÃO #7: Metas com validação
+function renderGoals() {
+  const container = document.getElementById('goals-container');
+  if (!container) return;
+  if (dados.metas.length === 0) {
+    container.innerHTML = `<div style="color:var(--text-3);font-size:14px;padding:32px;text-align:center;grid-column:1/-1">Nenhuma meta cadastrada. Adicione uma acima! 🎯</div>`;
+    return;
+  }
+  const patrimonio = calcularValorFuturo(Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12), dados.aporteMensal, dados.patrimonioInicial);
+  const totalRealVal = totalReal();
+
+  container.innerHTML = dados.metas.map(m => {
+    const valorMeta = safe(m.valor, 1000000);
+    const poupado = safe(m.poupado, 0);
+    const valorDisponivel = Math.max(poupado, totalRealVal > 0 ? Math.min(poupado > 0 ? poupado : totalRealVal, valorMeta) : 0);
+    const progReal = Math.min(100, (valorDisponivel / valorMeta) * 100);
+    const progProj = valorMeta > 0 ? Math.min(100, (patrimonio / valorMeta) * 100) : 0;
+    const classFill = progReal >= 100 ? 'done' : progReal >= 50 ? 'near' : 'early';
+    const classePct = progReal >= 100 ? 'done' : progReal >= 50 ? 'near' : 'early';
+    const falta = Math.max(0, valorMeta - valorDisponivel);
+    const projetoMarcador = Math.min(100, progProj);
+
+    return `
+      <div class="goal-card">
+        <button class="goal-delete" onclick="deleteGoal(${m.id})">✕</button>
+        <div class="goal-name">${m.nome}</div>
+        <div class="goal-value">${fmt(valorMeta)}</div>
+        <div class="goal-progress-wrap">
+          <div class="goal-progress-label">
+            <span>Progresso poupado</span>
+            <span class="goal-pct ${classePct}">${progReal.toFixed(0)}%</span>
+          </div>
+          <div class="goal-track" style="height:10px;background:var(--surface-3);border-radius:99px;overflow:visible;position:relative">
+            <div class="goal-fill ${classFill}" style="width:${progReal.toFixed(1)}%;height:100%;border-radius:99px;position:relative;overflow:hidden;max-width:100%"></div>
+            ${projetoMarcador > 0 && projetoMarcador < 100 ? `
+              <div title="Patrimônio projetado: ${fmt(patrimonio)}" style="position:absolute;top:-5px;left:${projetoMarcador.toFixed(1)}%;width:2px;height:calc(100% + 10px);background:rgba(0,212,160,0.6);border-radius:2px;cursor:help;"></div>
+              <div style="position:absolute;top:-22px;left:${projetoMarcador.toFixed(1)}%;transform:translateX(-50%);background:var(--surface-3);border:1px solid rgba(0,212,160,0.4);border-radius:4px;padding:1px 5px;font-size:9px;color:var(--accent);white-space:nowrap;pointer-events:none;">📈 ${progProj.toFixed(0)}% projetado</div>
+            ` : ''}
+            ${progReal >= 100 ? `<div style="position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:14px">✅</div>` : ''}
+          </div>
+        </div>
+        <div class="goal-info-row">
+          <span>Poupado: <span class="highlight">${fmt(valorDisponível)}</span></span>
+          <span>Falta: ${fmt(falta)}</span>
+        </div>
+        <div class="goal-info-row" style="margin-top:4px">
+          <span style="color:var(--accent);font-size:10px">📈 Proj. ${fmt(Math.min(patrimonio, valorMeta))} (${progProj.toFixed(0)}%)</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function addGoal() {
+  const nome = document.getElementById('goal-nome')?.value.trim();
+  const valor = parseFloat(document.getElementById('goal-valor')?.value);
+  const poupado = parseFloat(document.getElementById('goal-poupado')?.value) || 0;
+  if (!nome) { showToast('Digite o nome da meta.', 'error'); return; }
+  if (!valor || valor <= 0) { showToast('Digite um valor válido para a meta.', 'error'); return; }
+  dados.metas.push({ id: Date.now(), nome, valor, poupado });
+  document.getElementById('goal-nome').value = '';
+  document.getElementById('goal-valor').value = '';
+  document.getElementById('goal-poupado').value = '';
+  renderGoals(); saveData(true);
+  showToast('Meta criada! 🎯');
+}
+
+function deleteGoal(id) {
+  if (!confirm('Excluir esta meta?')) return;
+  dados.metas = dados.metas.filter(m => m.id !== id);
+  renderGoals(); saveData(true);
+  showToast('Meta removida.');
+}
+
+const CARTEIRA_CONSERVADORA = [
+  { nome: 'Tesouro Selic', pct: 30, cor: '#00d4a0', desc: 'Liquidez e segurança' },
+  { nome: 'Tesouro IPCA+', pct: 25, cor: '#4da6ff', desc: 'Proteção à inflação' },
+  { nome: 'CDB 100%+ CDI', pct: 20, cor: '#a78bfa', desc: 'Renda fixa bancária' },
+  { nome: 'LCI / LCA', pct: 15, cor: '#ffb347', desc: 'Isento de IR' },
+  { nome: 'FIIs', pct: 10, cor: '#ff8c69', desc: 'Renda passiva mensal' },
+];
+
+function renderCarteiraIdeal() {
+  const aporte = safe(dados.aporteMensal);
+  set('cart-aporte-ref', fmt(aporte)); set('cart-total', fmt(aporte));
+  const rows = document.getElementById('carteira-rows');
+  if (rows) rows.innerHTML = CARTEIRA_CONSERVADORA.map(c => {
+    const val = (aporte * c.pct / 100).toFixed(2);
+    return `<div class="carteira-row"><div class="carteira-dot" style="background:${c.cor}"></div><div style="flex:1"><div class="carteira-name">${c.nome}</div><div style="font-size:11px;color:var(--text-3)">${c.desc}</div></div><div class="carteira-pct">${c.pct}%</div><div class="carteira-val">${fmt(val)}</div></div>`;
+  }).join('');
+
+  destroyChart('carteiraChart');
+  const ctx = document.getElementById('carteiraChart');
+  if (ctx) charts.carteiraChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels: CARTEIRA_CONSERVADORA.map(c => c.nome), datasets: [{ data: CARTEIRA_CONSERVADORA.map(c => c.pct), backgroundColor: CARTEIRA_CONSERVADORA.map(c => c.cor), borderWidth: 0, hoverOffset: 8 }] },
+    options: { responsive: true, cutout: '60%', plugins: { legend: { position: 'bottom', labels: { color: '#8896aa', font: { family: 'DM Sans', size: 11 }, padding: 12 } } } }
+  });
+}
+
+function aplicarCarteira() {
+  const aporte = safe(dados.aporteMensal);
+  const seg = Math.round(aporte * 0.75), cresc = Math.round(aporte * 0.15), agress = aporte - Math.round(aporte * 0.75) - Math.round(aporte * 0.15);
+  const sv = document.getElementById('seg-val'), cv = document.getElementById('cresc-val'), av = document.getElementById('agress-val');
+  if (sv) sv.value = seg; if (cv) cv.value = cresc; if (av) av.value = agress;
+  dados.seg = seg; dados.cresc = cresc; dados.agress = agress;
+  updateAll(); showToast('Carteira conservadora aplicada!');
+}
+
+function renderMesAtual() {
+  const now = new Date();
+  const mesAtual = now.getMonth(), anoAtual = now.getFullYear();
+  const nomeMes = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][mesAtual];
+  const aportesDoMes = dados.realAportes.filter(a => {
+    const d = new Date(a.date + 'T00:00:00');
+    return d.getMonth() === mesAtual && d.getFullYear() === anoAtual;
+  });
+  const totalMes = aportesDoMes.reduce((s, a) => s + safe(a.valor), 0);
+  const metaMens = safe(dados.aporteMensal);
+  const diff = totalMes - metaMens;
+  const progresso = metaMens > 0 ? Math.min(100, (totalMes / metaMens) * 100) : 0;
+
+  set('mes-ref', nomeMes + ' de ' + anoAtual);
+  set('mes-aportado', fmt(totalMes)); set('mes-meta', fmt(metaMens));
+  set('mes-diff', fmt(Math.abs(diff))); set('mes-diff-sub', diff >= 0 ? '✅ Acima da meta!' : '⚠️ Abaixo da meta');
+
+  const mpb = document.getElementById('mes-progress-bar');
+  if (mpb) mpb.style.width = progresso.toFixed(1) + '%';
+  set('mes-progress-text', progresso.toFixed(0) + '% da meta mensal');
+
+  const alert = document.getElementById('mes-status-alert');
+  const alertTxt = document.getElementById('mes-alert-text');
+  const alertSub = document.getElementById('mes-alert-sub');
+  if (alert && alertTxt && alertSub) {
+    if (totalMes === 0) { alert.className = 'mes-alert danger'; alertTxt.textContent = '⚠️ Você ainda não aportou em ' + nomeMes + '!'; alertSub.textContent = 'Vá em Histórico Real e registre seu aporte.'; }
+    else if (totalMes < metaMens) { alert.className = 'mes-alert warn'; alertTxt.textContent = '📊 Você aportou ' + fmt(totalMes) + ' em ' + nomeMes; alertSub.textContent = 'Faltam ' + fmt(metaMens - totalMes) + ' para bater a meta mensal.'; }
+    else { alert.className = 'mes-alert ok'; alertTxt.textContent = '✅ Meta do mês atingida! ' + fmt(totalMes) + ' em ' + nomeMes; alertSub.textContent = 'Parabéns! Você aportou ' + fmt(diff) + ' acima da meta!'; }
+  }
+
+  const tabela = document.getElementById('mes-tabela');
+  const tagClass = t => t === 'Segurança' ? 'tag-blue' : t === 'Crescimento' ? 'tag-green' : 'tag-amber';
+  if (tabela) {
+    if (aportesDoMes.length === 0) { tabela.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-3);padding:24px">Nenhum aporte registrado neste mês.</td></tr>`; }
+    else { tabela.innerHTML = aportesDoMes.map(a => `<tr><td>${new Date(a.date + 'T00:00:00').toLocaleDateString('pt-BR')}</td><td class="r mono">${fmt(a.valor)}</td><td><span class="tag ${tagClass(a.tipo)}">${a.tipo}</span></td><td style="color:var(--text-3)">${a.obs || '—'}</td></tr>`).join(''); }
+  }
+}
+
+const CONQUISTAS = [
+  { id: 'first', icon: '🌱', nome: 'Primeiro Passo', desc: 'Registre seu primeiro aporte real', cond: (p, tr, na) => na >= 1 },
+  { id: '5ap', icon: '🔥', nome: 'Disciplinado', desc: '5 aportes registrados', cond: (p, tr, na) => na >= 5 },
+  { id: '12ap', icon: '⚡', nome: 'Consistente', desc: '12 aportes registrados', cond: (p, tr, na) => na >= 12 },
+  { id: '100k', icon: '💰', nome: '100 mil Projetados', desc: 'Patrimônio projetado de R$ 100.000', cond: (p, tr, na) => p >= 100000 },
+  { id: '500k', icon: '🏦', nome: '500 mil no Horizonte', desc: 'Patrimônio projetado de R$ 500.000', cond: (p, tr, na) => p >= 500000 },
+  { id: '1m', icon: '👑', nome: 'Milionário Projetado', desc: 'Patrimônio projetado de R$ 1.000.000', cond: (p, tr, na) => p >= 1000000 },
+  { id: 'r50k', icon: '💎', nome: 'Meio Caminho', desc: 'R$ 50.000 reais aportados', cond: (p, tr, na) => tr >= 50000 },
+  { id: 'r100k', icon: '🏆', nome: 'Centenário', desc: 'R$ 100.000 reais aportados', cond: (p, tr, na) => tr >= 100000 },
+];
+
+function renderConquistas(patrimonio, totalRealV, numAportes) {
+  const container = document.getElementById('conquistas-container');
+  if (!container) return;
+  container.innerHTML = CONQUISTAS.map(c => {
+    const desbloqueada = c.cond(patrimonio, totalRealV, numAportes);
+    return `
+      <div class="achievement ${desbloqueada ? 'unlocked' : 'locked'}">
+        <div class="ach-icon ${desbloqueada ? 'gold' : 'locked-bg'}">${c.icon}</div>
+        <div style="flex:1"><div class="ach-name">${c.nome}</div><div class="ach-desc">${c.desc}</div></div>
+        <div class="ach-status">${desbloqueada ? '✅' : '🔒'}</div>
+      </div>`;
+  }).join('');
+}
+
+const conteudos = {
+  tesouro: { titulo: '🏦 Tesouro Direto — O Investimento Mais Seguro do Brasil', risco: 'baixo', html: `<h4>O que é?</h4><p>O Tesouro Direto é um programa do governo federal que permite que pessoas físicas invistam em títulos públicos federais.</p><div class="highlight"><strong>Exemplo prático:</strong> R$ 1.000 no Tesouro IPCA+ a 6% real + IPCA de 4,5% = cerca de 10,5% ao ano. Em 10 anos: R$ 2.714.</div><h4>Tipos principais</h4><ul><li><strong>Tesouro Selic:</strong> Ideal para reserva de emergência.</li><li><strong>Tesouro IPCA+:</strong> Ótimo para longo prazo.</li><li><strong>Tesouro Prefixado:</strong> Bom quando Selic está alta.</li></ul>` },
+  cdb: { titulo: '💳 CDB — Certificado de Depósito Bancário', risco: 'baixo', html: `<h4>O que é?</h4><p>Título emitido por bancos para captar recursos. Protegido pelo FGC até R$ 250.000 por CPF por instituição.</p><div class="highlight">💡 Busque CDBs de bancos médios que pagam 110%+ do CDI.</div>` },
+  lci: { titulo: '🌿 LCI e LCA — Isenção de Imposto de Renda', risco: 'baixo', html: `<h4>O que são?</h4><p>Letras de crédito isentas de IR para pessoa física. Carência mínima de 90 dias.</p><div class="highlight">💡 Reserve de 15% a 20% do aporte para LCI/LCA.</div>` },
+  fii: { titulo: '🏢 FIIs — Fundos de Investimento Imobiliário', risco: 'medio', html: `<h4>O que são?</h4><p>Fundos que distribuem aluguéis mensalmente. Dividendos isentos de IR para pessoa física.</p><div class="highlight">💡 Para um conservador, 10% do aporte em FIIs é suficiente.</div>` },
+  juros: { titulo: '⚡ Juros Compostos — A Oitava Maravilha do Mundo', risco: 'baixo', html: `<h4>O que são?</h4><p>Juros que incidem sobre o valor principal mais os juros já ganhos anteriormente.</p><div class="highlight"><strong>Exemplo:</strong> R$ 500/mês a 10% ao ano por 30 anos = R$ 1.130.000!</div>` },
+  inflacao: { titulo: '📉 Inflação e Poder de Compra', risco: 'baixo', html: `<h4>O que é inflação?</h4><p>Aumento geral dos preços. A poupança raramente bate a inflação.</p><div class="highlight">💡 Tesouro IPCA+ e FIIs protegem seu poder de compra.</div>` },
+  regra4: { titulo: '🎯 A Regra dos 4%', risco: 'baixo', html: `<h4>O que é?</h4><p>Você pode retirar 4% do seu patrimônio por ano sem esgotá-lo.</p><div class="highlight"><strong>Cálculo:</strong> Precisa de R$ 5.000/mês? Precisa de R$ 1.500.000 investidos.</div>` },
+  erros: { titulo: '🚫 7 Erros do Investidor Iniciante', risco: 'baixo', html: `<h4>1. Não ter reserva de emergência</h4><p>Tenha 3 a 6 meses de gastos no Tesouro Selic primeiro.</p><h4>2. Colocar tudo na poupança</h4><p>Existem opções melhores com a mesma segurança.</p><h4>3. Resgatar antes do prazo</h4><p>Interromper os juros compostos é o maior erro.</p><h4>4. Querer enriquecer rápido</h4><p>Consistência bate velocidade.</p>` }
+};
+
+function abrirModal(chave) {
+  const c = conteudos[chave];
+  if (!c) return;
+  const riscoTag = c.risco === 'baixo' ? '<span class="modal-render-tag baixo">🟢 Risco Baixo</span>' : c.risco === 'medio' ? '<span class="modal-render-tag medio">🟡 Risco Médio</span>' : '<span class="modal-render-tag alto">🔴 Risco Alto</span>';
+  document.getElementById('modal-content').innerHTML = `<div class="modal-title">${c.titulo}</div>${riscoTag}<div class="modal-body">${c.html}</div>`;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+// ✅ CORREÇÃO #4: Modal fecha corretamente
+function fecharModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+const tabTitles = ['Dashboard', 'Planejamento', 'Projeção Mensal', 'Calculadora', 'Resumo Anual', 'Distribuição', 'Metas', 'Histórico Real', '📚 Aprenda', '🛡️ Carteira Ideal', '🏆 Conquistas', '📆 Mês Atual'];
+
+function showTab(n) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-tab="${n}"]`)?.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + n)?.classList.add('active');
+  set('page-title', tabTitles[n] || 'Dashboard');
+  if (n === 4) renderResumoAnual();
+  if (n === 6) renderGoals();
+  if (n === 7) renderHistorico();
+  if (n === 9) renderCarteiraIdeal();
+  if (n === 10) { const p = calcularValorFuturo(Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12), dados.aporteMensal, dados.patrimonioInicial); renderConquistas(p, totalReal(), dados.realAportes.length); }
+  if (n === 11) renderMesAtual();
+  closeSidebar();
+}
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+
+// ✅ CORREÇÃO #2: Data de aporte persiste
+function iniciarApp() {
+  const today = new Date().toISOString().split('T')[0];
+  const rdData = document.getElementById('r-data');
+  if (rdData) rdData.value = today;
+  
+  hydrateInputs();
+  updateAll();
+  calcular();
+  renderHistorico();
+}
+</script>
+</body>
+</html>

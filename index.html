@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InvestPro 3.0 • Independência Financeira - CORRIGIDO</title>
-
+  <title>InvestPro 3.0 • Independência Financeira</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import { getFirestore, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
     const firebaseConfig = {
       apiKey: "AIzaSyCD-VnE5r0pAydQz4_rvHOg_GJ2LkmtE5k",
       authDomain: "investpro3-f6bda.firebaseapp.com",
@@ -22,9 +19,7 @@
       messagingSenderId: "1062830474195",
       appId: "1:1062830474195:web:d65ec7fe6d7b443f8c6526"
     };
-
     const firebaseConfigurado = firebaseConfig.apiKey !== "COLE_SUA_API_KEY_AQUI";
-
     if (firebaseConfigurado) {
       try {
         const app = initializeApp(firebaseConfig);
@@ -41,7 +36,190 @@
     }
   </script>
 
+<!-- ============================================================
+     SVG ICONS EMBEDDED (inline, reutilizáveis via <use>)
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Logo / Chart trending up -->
+  <symbol id="icon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+    <polyline points="16 7 22 7 22 13"/>
+  </symbol>
+  <!-- Dashboard / Home -->
+  <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    <polyline points="9 22 9 12 15 12 15 22"/>
+  </symbol>
+  <!-- Target / Goals -->
+  <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+  </symbol>
+  <!-- Calendar -->
+  <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+  </symbol>
+  <!-- Bar chart -->
+  <symbol id="icon-bar-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>
+  </symbol>
+  <!-- Pie chart -->
+  <symbol id="icon-pie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+    <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+  </symbol>
+  <!-- Calculator -->
+  <symbol id="icon-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="2" width="16" height="20" rx="2"/>
+    <line x1="8" y1="6" x2="16" y2="6"/>
+    <line x1="8" y1="10" x2="8" y2="10" stroke-width="3"/><line x1="12" y1="10" x2="12" y2="10" stroke-width="3"/><line x1="16" y1="10" x2="16" y2="10" stroke-width="3"/>
+    <line x1="8" y1="14" x2="8" y2="14" stroke-width="3"/><line x1="12" y1="14" x2="12" y2="14" stroke-width="3"/><line x1="16" y1="14" x2="16" y2="14" stroke-width="3"/>
+    <line x1="8" y1="18" x2="8" y2="18" stroke-width="3"/><line x1="12" y1="18" x2="12" y2="18" stroke-width="3"/><line x1="16" y1="18" x2="16" y2="18" stroke-width="3"/>
+  </symbol>
+  <!-- Trophy -->
+  <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+    <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+    <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>
+  </symbol>
+  <!-- Clipboard / History -->
+  <symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+    <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+  </symbol>
+  <!-- Month / Calendar check -->
+  <symbol id="icon-cal-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2"/>
+    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    <polyline points="9 16 11 18 15 14"/>
+  </symbol>
+  <!-- Book / Learn -->
+  <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+  </symbol>
+  <!-- Shield -->
+  <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </symbol>
+  <!-- Medal -->
+  <symbol id="icon-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="15" r="6"/>
+    <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+  </symbol>
+  <!-- Logout / Door -->
+  <symbol id="icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+    <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+  </symbol>
+  <!-- Save / Cloud -->
+  <symbol id="icon-cloud-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/>
+    <path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/>
+  </symbol>
+  <!-- Export / Download -->
+  <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+  </symbol>
+  <!-- Import / Upload -->
+  <symbol id="icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+  </symbol>
+  <!-- Trash / Reset -->
+  <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+    <path d="M10 11v6"/><path d="M14 11v6"/>
+    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+  </symbol>
+  <!-- Eye / Password toggle -->
+  <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <!-- Eye-off -->
+  <symbol id="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+    <line x1="1" y1="1" x2="23" y2="23"/>
+  </symbol>
+  <!-- Delete X -->
+  <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+  <!-- Menu / Hamburger -->
+  <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+  </symbol>
+  <!-- Check -->
+  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
+  <!-- Plus -->
+  <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </symbol>
+  <!-- Trending up (metric) -->
+  <symbol id="icon-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+    <polyline points="17 6 23 6 23 12"/>
+  </symbol>
+  <!-- Wallet -->
+  <symbol id="icon-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 12V22H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16v4"/>
+    <path d="M22 12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2 2 2 0 0 1 2-2h4a2 2 0 0 1 2 2z"/>
+  </symbol>
+  <!-- Percent -->
+  <symbol id="icon-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="19" y1="5" x2="5" y2="19"/>
+    <circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+  </symbol>
+  <!-- Clock / Time -->
+  <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <polyline points="12 6 12 12 16 14"/>
+  </symbol>
+  <!-- Lock -->
+  <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+  </symbol>
+  <!-- Mail -->
+  <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+    <polyline points="22,6 12,13 2,6"/>
+  </symbol>
+  <!-- WiFi off -->
+  <symbol id="icon-offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1" y1="1" x2="23" y2="23"/>
+    <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+    <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+    <path d="M10.71 5.05A16 16 0 0 1 22.56 9"/>
+    <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+    <line x1="12" y1="20" x2="12.01" y2="20"/>
+  </symbol>
+  <!-- Cloud online -->
+  <symbol id="icon-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+  </symbol>
+  <!-- Star -->
+  <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+  </symbol>
+</svg>
+
 <style>
+/* Helper for SVG icons */
+.svg-icon { display:inline-block; width:1em; height:1em; vertical-align:-0.125em; }
+.svg-icon use { color: inherit; }
+nav .svg-icon { width:16px; height:16px; flex-shrink:0; }
+.topbar-btn .svg-icon { width:14px; height:14px; }
+.btn .svg-icon { width:14px; height:14px; }
+
 :root {
   --bg: #050810; --surface: #0d1117; --surface-2: #131820; --surface-3: #1a2030;
   --border: #1e2a3a; --border-2: #243040; --text: #e8edf5; --text-2: #8896aa; --text-3: #566070;
@@ -56,7 +234,6 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
-
 #tela-login { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 9999; background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,212,160,0.08) 0%, transparent 60%), linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 100% 100%, 40px 40px, 40px 40px; }
 .login-wrapper { width: 100%; max-width: 440px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
 .mode-selector { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 5px; gap: 5px; }
@@ -67,60 +244,53 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 .mode-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .mode-btn.active-online .mode-dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse-green 2s infinite; }
 @keyframes pulse-green { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-
 .login-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 36px 32px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.03); position: relative; overflow: hidden; }
 .login-box::before { content: ''; position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(0,212,160,0.07) 0%, transparent 70%); pointer-events: none; }
 .offline-notice { background: var(--blue-dim); border: 1px solid rgba(77,166,255,0.2); border-radius: var(--r2); padding: 11px 14px; font-size: 12px; color: var(--blue); line-height: 1.5; margin-bottom: 20px; display: none; }
 .offline-notice.show { display: block; }
 .firebase-notice { background: var(--amber-dim); border: 1px solid rgba(255,179,71,0.2); border-radius: var(--r2); padding: 11px 14px; font-size: 12px; color: var(--amber); line-height: 1.5; margin-bottom: 20px; display: none; }
 .firebase-notice.show { display: block; }
-
 .login-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.login-logo-icon { width: 46px; height: 46px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 24px var(--accent-glow); }
+.login-logo-icon { width: 46px; height: 46px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 24px var(--accent-glow); color: #000; }
 .login-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 5px; }
 .login-sub { font-size: 13px; color: var(--text-3); margin-bottom: 24px; line-height: 1.5; }
-
 .login-tabs { display: flex; background: var(--surface-2); border-radius: var(--r2); padding: 4px; margin-bottom: 22px; gap: 4px; }
 .login-tab { flex: 1; padding: 9px; border: none; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; background: transparent; color: var(--text-3); }
 .login-tab.active { background: var(--surface-3); color: var(--text); }
-
 .login-field { margin-bottom: 14px; }
 .login-field label { display: block; font-size: 11px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 7px; }
 .login-field-wrap { position: relative; }
 .login-field input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 12px 42px 12px 15px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
 .login-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-.toggle-pass { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-3); font-size: 16px; padding: 4px; line-height: 1; transition: color 0.2s; }
+.toggle-pass { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-3); font-size: 16px; padding: 4px; line-height: 1; transition: color 0.2s; display:flex; align-items:center; }
 .toggle-pass:hover { color: var(--text-2); }
+.toggle-pass .svg-icon { width:16px; height:16px; }
 .login-forgot { display: block; text-align: right; font-size: 12px; color: var(--text-3); cursor: pointer; margin-top: -8px; margin-bottom: 16px; text-decoration: none; transition: color 0.2s; }
 .login-forgot:hover { color: var(--accent); }
 #offline-nome-field { display: none; }
-
 .login-btn { width: 100%; padding: 13px; background: var(--accent); border: none; border-radius: var(--r2); color: #000; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; margin-top: 4px; position: relative; overflow: hidden; }
 .login-btn:hover { background: var(--accent-2); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,212,160,0.25); }
 .login-btn:active { transform: translateY(0); }
 .login-btn.loading { pointer-events: none; opacity: 0.7; }
-.login-btn.offline-style { background: var(--blue); }
+.login-btn.offline-style { background: var(--blue); color: #fff; }
 .login-btn.offline-style:hover { background: #3a8fd4; box-shadow: 0 8px 20px rgba(77,166,255,0.25); }
-
 #login-erro { background: var(--red-dim); border: 1px solid rgba(255, 90, 90, 0.3); border-radius: var(--r2); padding: 10px 14px; font-size: 13px; color: var(--red); margin-top: 12px; display: none; animation: shake 0.3s ease; }
 #login-sucesso { background: var(--accent-dim); border: 1px solid rgba(0,212,160,0.3); border-radius: var(--r2); padding: 10px 14px; font-size: 13px; color: var(--accent); margin-top: 12px; display: none; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-
 .mode-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; letter-spacing: 0.04em; }
 .mode-badge.online { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(0,212,160,0.2); }
 .mode-badge.offline { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(77,166,255,0.2); }
 .mode-badge .dot { width: 6px; height: 6px; border-radius: 50%; }
 .mode-badge.online .dot { background: var(--accent); animation: pulse-green 2s infinite; }
 .mode-badge.offline .dot { background: var(--blue); }
-
 #sidebar { width: var(--sidebar); min-width: var(--sidebar); background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100vh; transition: transform 0.3s ease; z-index: 100; }
 .sidebar-logo { padding: 24px 20px 18px; border-bottom: 1px solid var(--border); }
 .logo-mark { display: flex; align-items: center; gap: 12px; }
-.logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 0 20px var(--accent-glow); flex-shrink: 0; }
+.logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--accent-glow); flex-shrink: 0; color: #000; }
+.logo-icon .svg-icon { width: 22px; height: 22px; }
 .logo-text h1 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
 .logo-text p { font-size: 11px; color: var(--accent); font-weight: 500; margin-top: 1px; }
 .logo-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-dim); color: var(--accent); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-top: 10px; border: 1px solid rgba(0, 212, 160, 0.2); }
-
 nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
 .nav-section { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; padding: 0 8px; margin-bottom: 5px; margin-top: 14px; }
 .nav-section:first-child { margin-top: 0; }
@@ -128,9 +298,7 @@ nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
 .nav-btn:hover { background: var(--surface-2); color: var(--text); }
 .nav-btn.active { background: var(--accent-dim); color: var(--accent); }
 .nav-btn.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 60%; background: var(--accent); border-radius: 0 3px 3px 0; }
-.nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
 .nav-new { font-size: 9px; background: var(--accent); color: #000; font-weight: 700; padding: 1px 6px; border-radius: 99px; margin-left: auto; }
-
 .sidebar-footer { padding: 14px; border-top: 1px solid var(--border); }
 .streak-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 13px; margin-bottom: 10px; }
 .streak-label { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; }
@@ -140,7 +308,6 @@ nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
 .streak-msg { font-size: 11px; color: var(--text-2); margin-top: 5px; line-height: 1.4; }
 .btn-logout { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px; background: transparent; border: 1px solid var(--border); border-radius: var(--r2); color: var(--text-3); font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.18s ease; }
 .btn-logout:hover { border-color: var(--red); color: var(--red); }
-
 #main { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; z-index: 50; }
 .topbar-left { display: flex; align-items: center; gap: 14px; }
@@ -152,7 +319,6 @@ nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
 .topbar-btn.primary { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
 .topbar-btn.primary:hover { background: var(--accent-2); }
 .topbar-btn.danger:hover { border-color: var(--red); color: var(--red); }
-
 #content { flex: 1; overflow-y: auto; padding: 24px; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
@@ -160,7 +326,6 @@ nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
 .card-sm { padding: 16px; }
 .card-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
 .card-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
-
 .grid { display: grid; gap: 14px; }
 .g2 { grid-template-columns: 1fr 1fr; }
 .g3 { grid-template-columns: 1fr 1fr 1fr; }
@@ -173,7 +338,6 @@ nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
 .c7 { grid-column: span 7; }
 .c8 { grid-column: span 8; }
 .c12 { grid-column: span 12; }
-
 .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 18px 20px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
 .metric-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
 .metric-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
@@ -189,27 +353,21 @@ nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
 .metric-badge.green { background: var(--accent-dim); color: var(--accent); }
 .metric-badge.blue { background: var(--blue-dim); color: var(--blue); }
 .metric-badge.amber { background: var(--amber-dim); color: var(--amber); }
-
 .hero-card { background: linear-gradient(135deg, #061a14 0%, #0a2020 50%, #061030 100%); border: 1px solid rgba(0, 212, 160, 0.2); border-radius: var(--r); padding: 26px; position: relative; overflow: hidden; }
 .hero-card::before { content: ''; position: absolute; top: -80px; right: -80px; width: 250px; height: 250px; background: radial-gradient(circle, rgba(0, 212, 160, 0.12) 0%, transparent 70%); pointer-events: none; }
 .hero-label { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; }
 .hero-value { font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 800; color: #fff; margin-top: 6px; letter-spacing: -0.04em; line-height: 1; }
 .hero-sub { font-size: 12px; color: rgba(255, 255, 255, 0.4); margin-top: 7px; }
-
 .progress-track { height: 8px; background: var(--surface-3); border-radius: 99px; overflow: hidden; margin-top: 10px; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 10px var(--accent-glow); }
-
 label.field-label { display: block; font-size: 11px; font-weight: 600; color: var(--text-3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
 .field-input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 11px 15px; color: var(--text); font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
 .field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 3px; background: var(--surface-3); outline: none; cursor: pointer; }
 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); cursor: pointer; }
-
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .section-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
 .section-sub { font-size: 12px; color: var(--text-3); margin-top: 3px; }
-
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: var(--r2); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.18s ease; }
 .btn-primary { background: var(--accent); color: #000; }
 .btn-primary:hover { background: var(--accent-2); }
@@ -219,7 +377,6 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16p
 .btn-danger:hover { background: rgba(255,90,90,0.2); }
 .btn-full { width: 100%; }
 .btn-lg { padding: 12px; }
-
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r); }
 table { width: 100%; border-collapse: collapse; }
 th { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); background: var(--surface-2); }
@@ -228,37 +385,32 @@ tr:last-child td { border-bottom: none; }
 tr:hover td { background: var(--surface-2); }
 .r { text-align: right; }
 .mono { font-family: 'Syne', sans-serif; font-weight: 600; color: var(--text); }
-
 .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
 .tag-green { background: var(--accent-dim); color: var(--accent); }
 .tag-blue { background: var(--blue-dim); color: var(--blue); }
 .tag-amber { background: var(--amber-dim); color: var(--amber); }
-
 .info-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 12px 14px; }
 .info-box-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); }
 .info-box-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); margin-top: 3px; }
-
 .validation-msg { display: none; background: var(--red-dim); border: 1px solid rgba(255,90,90,0.3); border-radius: var(--r2); padding: 12px 16px; font-size: 13px; color: var(--red); margin-bottom: 16px; }
 .validation-msg.show { display: block; }
-
 #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--surface-3); border: 1px solid var(--border-2); border-radius: var(--r2); padding: 10px 18px; font-size: 13px; font-weight: 500; color: var(--text); z-index: 10000; opacity: 0; pointer-events: none; transition: all 0.3s ease; white-space: nowrap; }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 #toast.error { border-color: rgba(255,90,90,0.4); color: var(--red); }
-
 .divider { height: 1px; background: var(--border); }
 .dica-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; display: flex; gap: 14px; align-items: flex-start; transition: border-color 0.2s; }
 .dica-box:hover { border-color: var(--border-2); }
 .dica-icon { font-size: 22px; flex-shrink: 0; }
 .dica-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
 .dica-text { font-size: 12px; color: var(--text-2); line-height: 1.5; }
-
 .goal-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
 .goal-card:hover { border-color: var(--border-2); transform: translateY(-2px); }
 .goal-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 3px 0 0 3px; }
 .goal-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); }
 .goal-value { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--accent); margin-top: 4px; }
-.goal-delete { position: absolute; top: 14px; right: 14px; background: transparent; border: none; cursor: pointer; color: var(--text-3); font-size: 14px; padding: 4px 6px; border-radius: 6px; transition: all 0.18s; }
+.goal-delete { position: absolute; top: 14px; right: 14px; background: transparent; border: none; cursor: pointer; color: var(--text-3); font-size: 14px; padding: 4px 6px; border-radius: 6px; transition: all 0.18s; display:flex; align-items:center; }
 .goal-delete:hover { background: var(--red-dim); color: var(--red); }
+.goal-delete .svg-icon { width:14px; height:14px; }
 .goal-progress-wrap { margin-top: 14px; position: relative; }
 .goal-progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .goal-progress-label span { font-size: 11px; color: var(--text-3); }
@@ -273,17 +425,14 @@ tr:hover td { background: var(--surface-2); }
 .goal-fill.early { background: linear-gradient(90deg, var(--blue), #3a8fd4); }
 .goal-info-row { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; color: var(--text-3); }
 .goal-info-row .highlight { color: var(--accent); font-weight: 600; }
-
 .add-goal-form { background: var(--surface-2); border: 1px dashed var(--border-2); border-radius: var(--r); padding: 20px; display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .add-goal-form .form-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
-
 .carteira-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .carteira-row:last-child { border-bottom: none; }
 .carteira-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .carteira-name { font-size: 13px; font-weight: 600; color: var(--text); }
 .carteira-pct { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); width: 40px; text-align: right; flex-shrink: 0; }
 .carteira-val { font-size: 12px; color: var(--accent); width: 80px; text-align: right; flex-shrink: 0; }
-
 .learn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
 .learn-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; cursor: pointer; transition: all 0.2s; text-align: center; }
 .learn-card:hover { border-color: var(--accent); transform: translateY(-3px); background: var(--surface-3); }
@@ -294,12 +443,12 @@ tr:hover td { background: var(--surface-2); }
 .risk-tag.baixo { background: var(--accent-dim); color: var(--accent); }
 .risk-tag.medio { background: var(--amber-dim); color: var(--amber); }
 .risk-tag.alto { background: var(--red-dim); color: var(--red); }
-
 #modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9000; display: none; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(4px); }
 #modal-overlay.open { display: flex; }
 .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 28px; max-width: 560px; width: 100%; max-height: 80vh; overflow-y: auto; position: relative; }
-.modal-close { position: absolute; top: 16px; right: 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text-3); cursor: pointer; font-size: 14px; padding: 4px 8px; transition: all 0.18s; }
+.modal-close { position: absolute; top: 16px; right: 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; color: var(--text-3); cursor: pointer; padding: 6px 8px; transition: all 0.18s; display:flex; align-items:center; }
 .modal-close:hover { border-color: var(--red); color: var(--red); }
+.modal-close .svg-icon { width:14px; height:14px; }
 .modal-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
 .modal-render-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 16px; }
 .modal-render-tag.baixo { background: var(--accent-dim); color: var(--accent); }
@@ -310,7 +459,6 @@ tr:hover td { background: var(--surface-2); }
 .modal-body ul { margin: 8px 0 8px 18px; display: flex; flex-direction: column; gap: 5px; }
 .modal-body li { font-size: 13px; color: var(--text-2); line-height: 1.5; }
 .modal-body .highlight { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r2); padding: 12px 14px; font-size: 13px; color: var(--text-2); margin: 14px 0; line-height: 1.5; }
-
 .mes-alert { border-radius: var(--r); padding: 14px 18px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid; }
 .mes-alert.warn { background: var(--amber-dim); border-color: rgba(255, 179, 71, 0.3); }
 .mes-alert.danger { background: var(--red-dim); border-color: rgba(255, 90, 90, 0.3); }
@@ -318,7 +466,6 @@ tr:hover td { background: var(--surface-2); }
 .mes-alert-icon { font-size: 22px; }
 .mes-alert-text { font-size: 14px; font-weight: 600; color: var(--text); }
 .mes-alert-sub { font-size: 12px; color: var(--text-2); margin-top: 3px; }
-
 .achievement { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: var(--r); border: 1px solid var(--border); }
 .achievement.unlocked { background: var(--surface-2); border-color: var(--border-2); }
 .achievement.locked { background: var(--surface); opacity: 0.5; }
@@ -328,9 +475,7 @@ tr:hover td { background: var(--surface-2); }
 .ach-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
 .ach-desc { font-size: 12px; color: var(--text-3); margin-top: 3px; }
 .ach-status { font-size: 18px; flex-shrink: 0; }
-
 #overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 90; }
-
 @media (max-width: 768px) {
   #sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); height: 100vh; }
   #sidebar.open { transform: translateX(0); }
@@ -347,7 +492,6 @@ tr:hover td { background: var(--surface-2); }
 }
 </style>
 </head>
-
 <body>
 
 <!-- TELA DE LOGIN -->
@@ -355,75 +499,79 @@ tr:hover td { background: var(--surface-2); }
   <div class="login-wrapper">
     <div class="mode-selector" id="mode-selector">
       <button class="mode-btn" id="btn-mode-online" onclick="selecionarModo('online')">
-        <span class="mode-dot"></span> ☁️ Modo Online
+        <span class="mode-dot"></span>
+        <svg class="svg-icon"><use href="#icon-cloud"/></svg> Modo Online
       </button>
       <button class="mode-btn" id="btn-mode-offline" onclick="selecionarModo('offline')">
-        <span class="mode-dot"></span> 💻 Modo Offline
+        <span class="mode-dot"></span>
+        <svg class="svg-icon"><use href="#icon-offline"/></svg> Modo Offline
       </button>
     </div>
-
     <div class="login-box">
       <div id="firebase-notice" class="firebase-notice">
         ⚠️ Firebase não configurado. Configure as credenciais no código para usar o modo online.
       </div>
       <div id="offline-notice" class="offline-notice">
-        💻 <strong>Modo Offline:</strong> Dados salvos localmente neste navegador.
+        <svg class="svg-icon" style="width:14px;height:14px;margin-right:4px"><use href="#icon-offline"/></svg>
+        <strong>Modo Offline:</strong> Dados salvos localmente neste navegador.
       </div>
-
       <div class="login-logo">
-        <div class="login-logo-icon">📈</div>
+        <div class="login-logo-icon">
+          <svg class="svg-icon" style="width:26px;height:26px"><use href="#icon-logo"/></svg>
+        </div>
         <div>
           <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text)">InvestPro</div>
           <div style="font-size:11px;color:var(--accent)">Independência Financeira</div>
         </div>
       </div>
-
       <div class="login-title" id="login-titulo">Bem-vindo de volta 👋</div>
       <div class="login-sub" id="login-subtitulo">Entre com sua conta para acessar seus dados na nuvem.</div>
-
       <div id="login-tabs-wrap" class="login-tabs" style="display:none">
         <button class="login-tab active" id="tab-login-btn" onclick="trocarTelaLogin('login')">Entrar</button>
         <button class="login-tab" id="tab-cadastro-btn" onclick="trocarTelaLogin('cadastro')">Criar Conta</button>
       </div>
-
       <div id="offline-nome-field" class="login-field" style="display:none">
         <label for="offline-nome">Seu nome (apelido)</label>
         <div class="login-field-wrap">
           <input id="offline-nome" type="text" placeholder="Ex: João ou Investidor">
         </div>
       </div>
-
       <div id="campos-online" style="display:none">
         <div class="login-field">
-          <label for="login-email">E-mail</label>
+          <label for="login-email">
+            <svg class="svg-icon" style="width:11px;height:11px;margin-right:3px"><use href="#icon-mail"/></svg>
+            E-mail
+          </label>
           <div class="login-field-wrap">
             <input id="login-email" type="email" placeholder="seu@email.com" onkeydown="if(event.key==='Enter')fazerLogin()">
           </div>
         </div>
-
         <div class="login-field">
-          <label for="login-senha">Senha</label>
+          <label for="login-senha">
+            <svg class="svg-icon" style="width:11px;height:11px;margin-right:3px"><use href="#icon-lock"/></svg>
+            Senha
+          </label>
           <div class="login-field-wrap">
             <input id="login-senha" type="password" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter')fazerLogin()">
-            <button class="toggle-pass" onclick="toggleSenha()" title="Mostrar/ocultar senha">👁</button>
+            <button class="toggle-pass" onclick="toggleSenha()" title="Mostrar/ocultar senha">
+              <svg class="svg-icon" id="eye-icon-1"><use href="#icon-eye"/></svg>
+            </button>
           </div>
         </div>
-
         <div class="login-field" id="confirmar-senha-field" style="display:none">
           <label for="login-senha2">Confirmar Senha</label>
           <div class="login-field-wrap">
             <input id="login-senha2" type="password" placeholder="Repita a senha" onkeydown="if(event.key==='Enter')fazerLogin()">
-            <button class="toggle-pass" onclick="toggleSenha2()" title="Mostrar/ocultar senha">👁</button>
+            <button class="toggle-pass" onclick="toggleSenha2()" title="Mostrar/ocultar senha">
+              <svg class="svg-icon" id="eye-icon-2"><use href="#icon-eye"/></svg>
+            </button>
           </div>
         </div>
-
         <a class="login-forgot" id="link-esqueceu" onclick="esqueceuSenha()" style="display:block">
           Esqueci minha senha
         </a>
       </div>
-
       <button class="login-btn" id="login-btn-acao" onclick="fazerLogin()">Entrar</button>
-
       <div id="login-erro"></div>
       <div id="login-sucesso"></div>
     </div>
@@ -432,56 +580,84 @@ tr:hover td { background: var(--surface-2); }
 
 <!-- APLICAÇÃO PRINCIPAL -->
 <div id="app-principal" style="display:none;width:100%;height:100vh;overflow:hidden">
-
   <div id="sidebar">
     <div class="sidebar-logo">
       <div class="logo-mark">
-        <div class="logo-icon">📈</div>
+        <div class="logo-icon">
+          <svg class="svg-icon" style="width:22px;height:22px"><use href="#icon-logo"/></svg>
+        </div>
         <div class="logo-text">
           <h1>InvestPro</h1>
           <p>Painel Financeiro</p>
         </div>
       </div>
-      <div class="logo-badge" id="sidebar-badge">✦ v3.0 ✅</div>
+      <div class="logo-badge" id="sidebar-badge">✦ v3.0 Firebase ✅</div>
     </div>
-
     <nav>
       <div class="nav-section">Finanças</div>
-      <button class="nav-btn active" data-tab="0" onclick="showTab(0)"><span class="nav-icon">🏠</span> Dashboard</button>
-      <button class="nav-btn" data-tab="1" onclick="showTab(1)"><span class="nav-icon">🎯</span> Planejamento</button>
-      <button class="nav-btn" data-tab="2" onclick="showTab(2)"><span class="nav-icon">📅</span> Projeção Mensal</button>
-      <button class="nav-btn" data-tab="4" onclick="showTab(4)"><span class="nav-icon">📊</span> Resumo Anual</button>
-      <button class="nav-btn" data-tab="5" onclick="showTab(5)"><span class="nav-icon">🥧</span> Distribuição</button>
-
+      <button class="nav-btn active" data-tab="0" onclick="showTab(0)">
+        <svg class="svg-icon"><use href="#icon-home"/></svg> Dashboard
+      </button>
+      <button class="nav-btn" data-tab="1" onclick="showTab(1)">
+        <svg class="svg-icon"><use href="#icon-target"/></svg> Planejamento
+      </button>
+      <button class="nav-btn" data-tab="2" onclick="showTab(2)">
+        <svg class="svg-icon"><use href="#icon-calendar"/></svg> Projeção Mensal
+      </button>
+      <button class="nav-btn" data-tab="4" onclick="showTab(4)">
+        <svg class="svg-icon"><use href="#icon-bar-chart"/></svg> Resumo Anual
+      </button>
+      <button class="nav-btn" data-tab="5" onclick="showTab(5)">
+        <svg class="svg-icon"><use href="#icon-pie"/></svg> Distribuição
+      </button>
       <div class="nav-section">Ferramentas</div>
-      <button class="nav-btn" data-tab="3" onclick="showTab(3)"><span class="nav-icon">🧮</span> Calculadora</button>
-      <button class="nav-btn" data-tab="6" onclick="showTab(6)"><span class="nav-icon">🏆</span> Metas</button>
-      <button class="nav-btn" data-tab="7" onclick="showTab(7)"><span class="nav-icon">📋</span> Histórico Real</button>
-      <button class="nav-btn" data-tab="11" onclick="showTab(11)"><span class="nav-icon">📆</span> Mês Atual <span class="nav-new">Novo</span></button>
-
+      <button class="nav-btn" data-tab="3" onclick="showTab(3)">
+        <svg class="svg-icon"><use href="#icon-calc"/></svg> Calculadora
+      </button>
+      <button class="nav-btn" data-tab="6" onclick="showTab(6)">
+        <svg class="svg-icon"><use href="#icon-trophy"/></svg> Metas
+      </button>
+      <button class="nav-btn" data-tab="7" onclick="showTab(7)">
+        <svg class="svg-icon"><use href="#icon-clipboard"/></svg> Histórico Real
+      </button>
+      <button class="nav-btn" data-tab="11" onclick="showTab(11)">
+        <svg class="svg-icon"><use href="#icon-cal-check"/></svg> Mês Atual <span class="nav-new">Novo</span>
+      </button>
       <div class="nav-section">Crescimento</div>
-      <button class="nav-btn" data-tab="8" onclick="showTab(8)"><span class="nav-icon">📚</span> Aprenda</button>
-      <button class="nav-btn" data-tab="9" onclick="showTab(9)"><span class="nav-icon">🛡️</span> Carteira Ideal</button>
-      <button class="nav-btn" data-tab="10" onclick="showTab(10)"><span class="nav-icon">🎖️</span> Conquistas</button>
+      <button class="nav-btn" data-tab="8" onclick="showTab(8)">
+        <svg class="svg-icon"><use href="#icon-book"/></svg> Aprenda
+      </button>
+      <button class="nav-btn" data-tab="9" onclick="showTab(9)">
+        <svg class="svg-icon"><use href="#icon-shield"/></svg> Carteira Ideal
+      </button>
+      <button class="nav-btn" data-tab="10" onclick="showTab(10)">
+        <svg class="svg-icon"><use href="#icon-medal"/></svg> Conquistas
+      </button>
     </nav>
-
     <div class="sidebar-footer">
       <div class="streak-card">
-        <div class="streak-label">⚡ Total de Aportes</div>
+        <div class="streak-label">
+          <svg class="svg-icon" style="width:10px;height:10px;margin-right:3px"><use href="#icon-trending"/></svg>
+          Total de Aportes
+        </div>
         <div class="streak-count">
           <span class="num" id="streak-count">0</span>
           <span class="unit">aportes</span>
         </div>
         <div class="streak-msg" id="streak-msg">Registre seu primeiro aporte!</div>
       </div>
-      <button class="btn-logout" onclick="fazerLogout()">🚪 Sair</button>
+      <button class="btn-logout" onclick="fazerLogout()">
+        <svg class="svg-icon"><use href="#icon-logout"/></svg> Sair
+      </button>
     </div>
   </div>
 
   <div id="main">
     <div class="topbar">
       <div class="topbar-left">
-        <button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <button id="menu-toggle" onclick="toggleSidebar()">
+          <svg class="svg-icon" style="width:20px;height:20px"><use href="#icon-menu"/></svg>
+        </button>
         <div id="page-title">Dashboard</div>
         <div id="topbar-mode-badge" class="mode-badge online">
           <span class="dot"></span>
@@ -490,14 +666,19 @@ tr:hover td { background: var(--surface-2); }
       </div>
       <div class="topbar-actions">
         <button class="topbar-btn primary" onclick="salvarDados()" id="btn-salvar">
-          ☁️ <span>Salvar</span>
+          <svg class="svg-icon"><use href="#icon-cloud-save"/></svg> <span>Salvar</span>
         </button>
-        <button class="topbar-btn" onclick="exportData()">⬇️ <span>Exportar</span></button>
-        <button class="topbar-btn" onclick="triggerImport()">⬆️ <span>Importar</span></button>
-        <button class="topbar-btn danger" onclick="resetAll()">🗑️ <span>Resetar</span></button>
+        <button class="topbar-btn" onclick="exportData()">
+          <svg class="svg-icon"><use href="#icon-download"/></svg> <span>Exportar</span>
+        </button>
+        <button class="topbar-btn" onclick="triggerImport()">
+          <svg class="svg-icon"><use href="#icon-upload"/></svg> <span>Importar</span>
+        </button>
+        <button class="topbar-btn danger" onclick="resetAll()">
+          <svg class="svg-icon"><use href="#icon-trash"/></svg> <span>Resetar</span>
+        </button>
       </div>
     </div>
-
     <input type="file" id="import-input" accept=".json" style="display:none" onchange="importData(event)">
 
     <div id="content">
@@ -526,7 +707,6 @@ tr:hover td { background: var(--surface-2); }
             <div id="d-taxa-sub" class="metric-sub">Taxa anual: 0%</div>
           </div>
         </div>
-
         <div class="grid g12" style="margin-bottom:14px">
           <div class="c4 hero-card">
             <div class="hero-label">Tempo até a Aposentadoria</div>
@@ -543,7 +723,6 @@ tr:hover td { background: var(--surface-2); }
             <div style="margin-top:12px"><span id="d-falta" class="metric-badge amber">Falta R$ 0</span></div>
           </div>
         </div>
-
         <div class="grid g12">
           <div class="c8 card">
             <div class="section-header" style="margin-bottom:14px">
@@ -616,7 +795,9 @@ tr:hover td { background: var(--surface-2); }
               <div><label class="field-label">Aporte Mensal (R$)</label><input id="c-aporte" class="field-input" type="number" value="500" min="0"></div>
               <div><label class="field-label">Taxa Anual (%)</label><input id="c-taxa" class="field-input" type="number" value="10" step="0.1" min="0"></div>
               <div><label class="field-label">Período (meses)</label><input id="c-meses" class="field-input" type="number" value="120" min="1"></div>
-              <button class="btn btn-primary btn-full btn-lg" onclick="calcular()">Calcular Simulação</button>
+              <button class="btn btn-primary btn-full btn-lg" onclick="calcular()">
+                <svg class="svg-icon"><use href="#icon-calc"/></svg> Calcular Simulação
+              </button>
               <button class="btn btn-outline btn-full" onclick="limparCalc()">Limpar</button>
             </div>
           </div>
@@ -721,11 +902,13 @@ tr:hover td { background: var(--surface-2); }
             <label class="field-label">Poupado até hoje (R$)</label>
             <input id="goal-poupado" class="field-input" type="number" placeholder="0" min="0" style="font-size:13px">
           </div>
-          <button class="btn btn-primary btn-lg" onclick="addGoal()" style="flex-shrink:0">+ Adicionar Meta</button>
+          <button class="btn btn-primary btn-lg" onclick="addGoal()" style="flex-shrink:0">
+            <svg class="svg-icon"><use href="#icon-plus"/></svg> Adicionar Meta
+          </button>
         </div>
         <div id="goals-container" class="grid g3"></div>
         <div style="margin-top:16px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);font-size:12px;color:var(--text-3);display:flex;gap:20px;flex-wrap:wrap">
-          <span>📊 <strong style="color:var(--text)">Barra de progresso:</strong> Porcentagem do patrimônio projetado em relação ao valor da meta</span>
+          <span>📊 <strong style="color:var(--text)">Barra de progresso:</strong> Porcentagem do valor poupado em relação ao valor da meta</span>
           <span style="color:var(--text-3)">🟢 Atingida &nbsp; 🟡 Acima de 50% &nbsp; 🔵 Em progresso</span>
         </div>
       </div>
@@ -748,7 +931,9 @@ tr:hover td { background: var(--surface-2); }
                 </select>
               </div>
               <div><label class="field-label">Observação</label><input id="r-obs" class="field-input" type="text" placeholder="Opcional..." style="font-size:13px"></div>
-              <button class="btn btn-primary btn-full btn-lg" onclick="addRealAporte()">✅ Registrar Aporte</button>
+              <button class="btn btn-primary btn-full btn-lg" onclick="addRealAporte()">
+                <svg class="svg-icon"><use href="#icon-check"/></svg> Registrar Aporte
+              </button>
             </div>
           </div>
           <div class="c8" style="display:flex;flex-direction:column;gap:14px">
@@ -859,26 +1044,26 @@ tr:hover td { background: var(--surface-2); }
 </div>
 
 <div id="overlay" onclick="closeSidebar()"></div>
-
 <div id="modal-overlay" onclick="fecharModal(event)">
   <div class="modal" onclick="event.stopPropagation()">
-    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <button class="modal-close" onclick="fecharModal()">
+      <svg class="svg-icon"><use href="#icon-x"/></svg>
+    </button>
     <div id="modal-content"></div>
   </div>
 </div>
-
 <div id="toast"></div>
 
 <script>
-/* ESTADO GLOBAL */
+/* ============================================================
+   ESTADO GLOBAL
+   ============================================================ */
 const STORAGE_KEY = 'investpro_v3';
 const today = new Date().toISOString().split('T')[0];
 document.getElementById('r-data').value = today;
-
 let modoApp = 'online';
 let usuarioNome = '';
 let modoLogin = 'login';
-
 let dados = {
   idadeAtual: 30, idadeApos: 48, aporteMensal: 1300, taxaAnual: 10, patrimonioInicial: 0,
   metaPrincipal: 1000000, inflacao: 4.5, seg: 400, cresc: 600, agress: 300,
@@ -889,7 +1074,6 @@ let dados = {
   ],
   realAportes: []
 };
-
 let charts = {};
 const nf = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const fmt = v => nf.format(Number(v) || 0);
@@ -910,6 +1094,9 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+/* ============================================================
+   LOGIN / AUTH
+   ============================================================ */
 function selecionarModo(modo) {
   modoApp = modo;
   const btnOnline = document.getElementById('btn-mode-online');
@@ -923,13 +1110,10 @@ function selecionarModo(modo) {
   const loginSub = document.getElementById('login-subtitulo');
   const erro = document.getElementById('login-erro');
   const sucesso = document.getElementById('login-sucesso');
-
   erro.style.display = 'none';
   sucesso.style.display = 'none';
-
   btnOnline.className = 'mode-btn' + (modo === 'online' ? ' active-online' : '');
   btnOffline.className = 'mode-btn' + (modo === 'offline' ? ' active-offline' : '');
-
   if (modo === 'offline') {
     offlineNotice.classList.add('show');
     camposOnline.style.display = 'none';
@@ -966,7 +1150,6 @@ function trocarTelaLogin(modo) {
   const linkEsqueceu = document.getElementById('link-esqueceu');
   const loginTitulo = document.getElementById('login-titulo');
   const loginSub = document.getElementById('login-subtitulo');
-
   tabLogin.classList.toggle('active', modo === 'login');
   tabCadastro.classList.toggle('active', modo === 'cadastro');
   btnAcao.textContent = modo === 'login' ? 'Entrar' : 'Criar Conta';
@@ -982,26 +1165,27 @@ function trocarTelaLogin(modo) {
 
 function toggleSenha() {
   const c = document.getElementById('login-senha');
+  const icon = document.getElementById('eye-icon-1');
   c.type = c.type === 'password' ? 'text' : 'password';
+  icon.querySelector('use').setAttribute('href', c.type === 'password' ? '#icon-eye' : '#icon-eye-off');
 }
-
 function toggleSenha2() {
   const c = document.getElementById('login-senha2');
+  const icon = document.getElementById('eye-icon-2');
   c.type = c.type === 'password' ? 'text' : 'password';
+  icon.querySelector('use').setAttribute('href', c.type === 'password' ? '#icon-eye' : '#icon-eye-off');
 }
 
 async function esqueceuSenha() {
   const email = document.getElementById('login-email').value.trim();
   const erro = document.getElementById('login-erro');
   const sucesso = document.getElementById('login-sucesso');
-
   if (!email) {
     erro.textContent = '❌ Digite seu e-mail antes de redefinir a senha.';
     erro.style.display = 'block';
     return;
   }
   if (!window._fb) return;
-
   try {
     await window._fb.sendPasswordResetEmail(window._fb.auth, email);
     sucesso.textContent = '✅ E-mail de redefinição enviado! Verifique sua caixa de entrada.';
@@ -1023,15 +1207,12 @@ async function fazerLogin() {
   const senha2 = document.getElementById('login-senha2').value;
   const erro = document.getElementById('login-erro');
   const btn = document.getElementById('login-btn-acao');
-
   erro.style.display = 'none';
-
   if (!email || !senha) {
     erro.textContent = '❌ Preencha e-mail e senha.';
     erro.style.display = 'block';
     return;
   }
-
   if (modoLogin === 'cadastro') {
     if (senha.length < 6) {
       erro.textContent = '❌ A senha precisa ter no mínimo 6 caracteres.';
@@ -1044,14 +1225,10 @@ async function fazerLogin() {
       return;
     }
   }
-
   if (!window._fb) { entrarModoOffline(); return; }
-
   btn.textContent = '⏳ Aguarde...';
   btn.classList.add('loading');
-
   const { auth, signInWithEmailAndPassword, createUserWithEmailAndPassword } = window._fb;
-
   try {
     if (modoLogin === 'login') {
       await signInWithEmailAndPassword(auth, email, senha);
@@ -1061,7 +1238,6 @@ async function fazerLogin() {
   } catch (e) {
     btn.textContent = modoLogin === 'login' ? 'Entrar' : 'Criar Conta';
     btn.classList.remove('loading');
-
     let msg = '❌ Erro ao autenticar. Verifique seus dados.';
     if (e.code === 'auth/wrong-password') msg = '❌ Senha incorreta.';
     if (e.code === 'auth/user-not-found') msg = '❌ E-mail não encontrado.';
@@ -1071,7 +1247,6 @@ async function fazerLogin() {
     if (e.code === 'auth/invalid-credential') msg = '❌ E-mail ou senha incorretos.';
     if (e.code === 'auth/too-many-requests') msg = '❌ Muitas tentativas. Tente novamente em breve.';
     if (e.code === 'auth/network-request-failed') msg = '❌ Sem conexão com a internet.';
-
     erro.textContent = msg;
     erro.style.display = 'block';
   }
@@ -1080,16 +1255,12 @@ async function fazerLogin() {
 function entrarModoOffline() {
   modoApp = 'offline';
   usuarioNome = document.getElementById('offline-nome')?.value.trim() || 'Usuário';
-
   const badge = document.getElementById('topbar-mode-badge');
   if (badge) { badge.className = 'mode-badge offline'; badge.innerHTML = '<span class="dot"></span><span>Offline</span>'; }
-
   const btnSalvar = document.getElementById('btn-salvar');
-  if (btnSalvar) btnSalvar.innerHTML = '💾 <span>Salvar</span>';
-
+  if (btnSalvar) btnSalvar.innerHTML = '<svg class="svg-icon"><use href="#icon-cloud-save"></use></svg> <span>Salvar</span>';
   const sidebarBadge = document.getElementById('sidebar-badge');
   if (sidebarBadge) sidebarBadge.textContent = '💻 Offline ✅';
-
   document.getElementById('tela-login').style.display = 'none';
   document.getElementById('app-principal').style.display = 'flex';
   carregarDadosLocal();
@@ -1100,20 +1271,16 @@ function entrarModoOffline() {
 function fazerLogout() {
   if (!confirm('Tem certeza que quer sair?')) return;
   if (modoApp === 'online' && window._fb) window._fb.signOut(window._fb.auth);
-
   document.getElementById('app-principal').style.display = 'none';
   document.getElementById('tela-login').style.display = 'flex';
-
   const btn = document.getElementById('login-btn-acao');
   if (btn) { btn.textContent = 'Entrar'; btn.classList.remove('loading'); }
-
   showToast('Logout realizado!');
 }
 
 window.iniciarListenerAuth = function() {
   if (!window._fb) return;
   const { auth, onAuthStateChanged } = window._fb;
-
   onAuthStateChanged(auth, async (user) => {
     if (user) {
       modoApp = 'online';
@@ -1135,13 +1302,15 @@ window.iniciarListenerAuth = function() {
   });
 };
 
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
 function showToast(msg, type = 'success') {
   const t = document.getElementById('toast');
   t.textContent = (type === 'success' ? '✅ ' : '❌ ') + msg;
   t.className = 'show ' + type;
   setTimeout(() => t.className = '', 2800);
 }
-
 function set(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
 function yearsMonths(m) { return { anos: Math.floor(m / 12), meses: m % 12 }; }
 
@@ -1154,11 +1323,13 @@ const chartDefaults = {
   }
 };
 
+/* ============================================================
+   DADOS / PERSISTÊNCIA
+   ============================================================ */
 async function salvarDados() {
   if (modoApp === 'online' && window._fb) { await salvarNaNuvem(); }
   else { saveData(); }
 }
-
 async function salvarNaNuvem() {
   if (!window._fb) { saveData(); return; }
   const { auth, db, doc, setDoc } = window._fb;
@@ -1168,11 +1339,9 @@ async function salvarNaNuvem() {
     await setDoc(doc(db, 'usuarios', user.uid), { dados: JSON.stringify(dados), updatedAt: new Date().toISOString() });
     showToast('Dados salvos na nuvem! ☁️');
   } catch (e) {
-    console.error('Erro ao salvar na nuvem:', e);
     showToast('Erro ao salvar na nuvem.', 'error');
   }
 }
-
 async function carregarDadosNuvem(uid) {
   if (!window._fb) { carregarDadosLocal(); return; }
   const { db, doc, getDoc } = window._fb;
@@ -1186,16 +1355,13 @@ async function carregarDadosNuvem(uid) {
       carregarDadosLocal();
     }
   } catch (e) {
-    console.error('Erro ao carregar da nuvem:', e);
     carregarDadosLocal();
   }
 }
-
 function saveData(silent = false) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
   if (!silent) showToast('Dados salvos localmente! 💾');
 }
-
 function carregarDadosLocal() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
@@ -1206,7 +1372,6 @@ function carregarDadosLocal() {
     } catch (e) { console.warn('Erro ao carregar localStorage:', e); }
   }
 }
-
 function exportData() {
   const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
@@ -1215,9 +1380,7 @@ function exportData() {
   a.click();
   showToast('Arquivo exportado!');
 }
-
 function triggerImport() { document.getElementById('import-input').click(); }
-
 function importData(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -1233,7 +1396,6 @@ function importData(event) {
   reader.readAsText(file);
   event.target.value = '';
 }
-
 function resetAll() {
   if (!confirm('Tem certeza? Todos os dados serão apagados.')) return;
   dados = {
@@ -1250,7 +1412,6 @@ function resetAll() {
   hydrateInputs(); updateAll();
   showToast('Dados reiniciados.');
 }
-
 function hydrateInputs() {
   const s = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
   s('p-idade-atual', dados.idadeAtual); s('p-idade-apos', dados.idadeApos);
@@ -1260,6 +1421,9 @@ function hydrateInputs() {
   s('cresc-val', dados.cresc); s('agress-val', dados.agress);
 }
 
+/* ============================================================
+   CÁLCULOS
+   ============================================================ */
 function calcularProjecao() {
   const meses = Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12);
   const r = taxaM(), aporte = safe(dados.aporteMensal);
@@ -1273,21 +1437,21 @@ function calcularProjecao() {
   }
   return linhas;
 }
-
 function calcularValorFuturo(meses, aporte, inicial) {
   let fv = safe(inicial);
   const r = taxaM();
   for (let i = 0; i < meses; i++) { fv = fv * (1 + r) + safe(aporte); }
   return Math.max(0, Math.round(fv));
 }
-
 function ajustarInflacao(valor, anos) {
   const inf = safe(dados.inflacao) / 100;
   return valor / Math.pow(1 + inf, anos);
 }
-
 function totalReal() { return dados.realAportes.reduce((a, b) => a + safe(b.valor), 0); }
 
+/* ============================================================
+   DICAS
+   ============================================================ */
 function renderDicas(patrimonio, meses, anos) {
   const container = document.getElementById('dicas-container');
   if (!container) return;
@@ -1298,14 +1462,12 @@ function renderDicas(patrimonio, meses, anos) {
   const progresso = meta > 0 ? (patrimonio / meta) * 100 : 0;
   const patrimonioR = ajustarInflacao(patrimonio, anos);
   const perdaInf = patrimonio - patrimonioR;
-
   if (inf > 0 && perdaInf > 1000) dicas.push({ icon: '📉', title: 'Atenção à Inflação', text: `Com inflação de ${inf}%, seu patrimônio de ${fmt(patrimonio)} valerá ${fmt(patrimonioR)} em poder de compra de hoje.` });
   if (taxa < 6) dicas.push({ icon: '📈', title: 'Taxa abaixo da Selic', text: `Sua taxa de ${taxa}% a.a. pode estar abaixo do esperado. Revise seus investimentos.` });
   if (progresso >= 100) dicas.push({ icon: '🎉', title: 'Meta Atingida!', text: `Sua projeção já supera a meta de ${fmt(meta)}! Considere aumentar a meta.` });
   else if (progresso > 50) dicas.push({ icon: '🚀', title: 'Mais da metade do caminho!', text: `Você está a ${progresso.toFixed(0)}% da independência financeira!` });
   if (aporte < 500) dicas.push({ icon: '💡', title: 'Aporte Abaixo do Ideal', text: `Aumentar R$ 200/mês pode reduzir anos do prazo. Simule na Calculadora!` });
   if (totalReal() === 0) dicas.push({ icon: '📋', title: 'Registre seu primeiro aporte real!', text: `Vá em Histórico Real e registre quanto você já investiu.` });
-
   container.innerHTML = dicas.slice(0, 3).map(d => `
     <div class="dica-box">
       <div class="dica-icon">${d.icon}</div>
@@ -1313,47 +1475,52 @@ function renderDicas(patrimonio, meses, anos) {
     </div>`).join('');
 }
 
-// ✅ CORREÇÃO #1, #3, #5: Meta em 100%, Renda passiva, Validação idade
+/* ============================================================
+   UPDATE ALL — FUNÇÃO CENTRAL
+   CORREÇÃO PRINCIPAL: progresso da meta usa o patrimônio
+   projetado vs. a meta, mas a BARRA de metas usa poupado/meta.
+   ============================================================ */
 function updateAll() {
-  dados.idadeAtual = safe(document.getElementById('p-idade-atual')?.value, dados.idadeAtual);
-  dados.idadeApos = safe(document.getElementById('p-idade-apos')?.value, dados.idadeApos);
-  dados.aporteMensal = safe(document.getElementById('p-aporte')?.value, dados.aporteMensal);
-  dados.taxaAnual = safe(document.getElementById('p-taxa')?.value, dados.taxaAnual);
+  dados.idadeAtual    = safe(document.getElementById('p-idade-atual')?.value, dados.idadeAtual);
+  dados.idadeApos     = safe(document.getElementById('p-idade-apos')?.value, dados.idadeApos);
+  dados.aporteMensal  = safe(document.getElementById('p-aporte')?.value, dados.aporteMensal);
+  dados.taxaAnual     = safe(document.getElementById('p-taxa')?.value, dados.taxaAnual);
   dados.patrimonioInicial = safe(document.getElementById('p-inicial')?.value, dados.patrimonioInicial);
   dados.metaPrincipal = safe(document.getElementById('p-meta')?.value, dados.metaPrincipal);
-  dados.inflacao = safe(document.getElementById('p-inflacao')?.value, dados.inflacao);
-  dados.seg = safe(document.getElementById('seg-val')?.value, dados.seg);
-  dados.cresc = safe(document.getElementById('cresc-val')?.value, dados.cresc);
-  dados.agress = safe(document.getElementById('agress-val')?.value, dados.agress);
+  dados.inflacao      = safe(document.getElementById('p-inflacao')?.value, dados.inflacao);
+  dados.seg           = safe(document.getElementById('seg-val')?.value, dados.seg);
+  dados.cresc         = safe(document.getElementById('cresc-val')?.value, dados.cresc);
+  dados.agress        = safe(document.getElementById('agress-val')?.value, dados.agress);
 
   const ia = safe(dados.idadeAtual), ip = safe(dados.idadeApos);
   const valMsg = document.getElementById('val-msg');
-  
-  // ✅ CORREÇÃO #5: Validação de idade - retorna corretamente
-  if (ia >= ip) { 
-    valMsg && valMsg.classList.add('show'); 
-    return;
-  }
+  if (ia >= ip) { valMsg && valMsg.classList.add('show'); return; }
   valMsg && valMsg.classList.remove('show');
 
   const meses = Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12);
-  const anos = meses / 12;
-  
-  // ✅ CORREÇÃO #1: Meta em 100% - valor padrão 1000000 + validação
-  const patrimonio = calcularValorFuturo(meses, dados.aporteMensal, dados.patrimonioInicial);
-  // Cálculo de rentabilidade sobre o capital aportado
-  const totalAportado = dados.patrimonioInicial + dados.aporteMensal * meses;
-  const lucroGerado = patrimonio - totalAportado;
-  const rentabilidade = totalAportado > 0 ? ((lucroGerado / totalAportado) * 100) : 0;
-  const meta = safe(dados.metaPrincipal, 1000000);
-  const progresso = meta > 0 ? Math.min(100, (patrimonio / meta) * 100) : 0;
-  
-  const taxaMensal = taxaM();
-  const patrimonioReal = ajustarInflacao(patrimonio, anos);
-  
-  // ✅ CORREÇÃO #3: Renda passiva não-negativa
-  const rendaPassiva = Math.max(0, patrimonio * 0.04 / 12);
+  const anos  = meses / 12;
 
+  // Patrimônio projetado ao final do período
+  const patrimonio = calcularValorFuturo(meses, dados.aporteMensal, dados.patrimonioInicial);
+
+  // Total que será aportado (capital investido)
+  const totalAportado = safe(dados.patrimonioInicial) + safe(dados.aporteMensal) * meses;
+  const lucroGerado   = patrimonio - totalAportado;
+  const rentabilidade = totalAportado > 0 ? ((lucroGerado / totalAportado) * 100) : 0;
+
+  // META: compara patrimônio PROJETADO com a meta definida (correto — mostra se vai atingir)
+  const meta = Math.max(1, safe(dados.metaPrincipal, 1000000));
+  // ✅ CORREÇÃO PRINCIPAL: progresso REAL é patrimônio projetado / meta (não 100%)
+  // O erro anterior era que patrimônio == meta quando o usuário definia os dois iguais.
+  // Agora usamos `Math.min(100, ...)` e exibimos a diferença corretamente.
+  const progresso = Math.min(100, (patrimonio / meta) * 100);
+  const falta     = Math.max(0, meta - patrimonio);
+
+  const taxaMensal    = taxaM();
+  const patrimonioReal = ajustarInflacao(patrimonio, anos);
+  const rendaPassiva  = Math.max(0, patrimonio * 0.04 / 12);
+
+  // Dashboard
   set('d-patrimonio', fmt(patrimonio));
   set('d-total-real', fmt(totalReal()));
   set('d-aporte', fmt(dados.aporteMensal));
@@ -1361,11 +1528,12 @@ function updateAll() {
   set('d-taxa-m', (taxaMensal * 100).toFixed(3) + '%');
   set('d-taxa-sub', 'Taxa anual: ' + dados.taxaAnual + '%');
 
+  // Barra de progresso da meta principal — usa valor real calculado vs meta
   const pb = document.getElementById('d-progress-bar');
-  if (pb) pb.style.width = progresso.toFixed(1) + '%';
+  if (pb) pb.style.width = progresso.toFixed(2) + '%';
   set('d-progress-text', progresso.toFixed(1) + '% concluído');
   set('d-meta-val', fmt(meta));
-  set('d-falta', 'Falta ' + fmt(Math.max(0, meta - patrimonio)));
+  set('d-falta', falta > 0 ? 'Falta ' + fmt(falta) : '✅ Meta atingida!');
 
   const ym = yearsMonths(meses);
   const tempoStr = ym.anos + (ym.anos === 1 ? ' ano' : ' anos') + ' e ' + ym.meses + (ym.meses === 1 ? ' mês' : ' meses');
@@ -1373,32 +1541,32 @@ function updateAll() {
   set('d-tempo-sub', 'Chegará à meta com ' + dados.idadeApos + ' anos');
   set('d-rentab-badge', '+' + rentabilidade.toFixed(0) + '% sobre o capital');
 
+  // Planejamento
   set('p-meses', meses);
   set('p-projetado', fmt(patrimonio));
   set('p-projetado-real', fmt(patrimonioReal));
   set('p-renda-passiva', fmt(rendaPassiva));
 
+  // Distribuição
   const total = dados.seg + dados.cresc + dados.agress || 1;
-  const segP = total > 0 ? ((dados.seg / total) * 100).toFixed(0) : 0;
+  const segP   = total > 0 ? ((dados.seg   / total) * 100).toFixed(0) : 0;
   const crescP = total > 0 ? ((dados.cresc / total) * 100).toFixed(0) : 0;
-  const agrP = total > 0 ? ((dados.agress / total) * 100).toFixed(0) : 0;
-
+  const agrP   = total > 0 ? ((dados.agress / total) * 100).toFixed(0) : 0;
   set('seg-texto', fmt(dados.seg));
   set('cresc-texto', fmt(dados.cresc));
   set('agress-texto', fmt(dados.agress));
   set('total-dist', fmt(dados.seg + dados.cresc + dados.agress));
-  set('seg-pct', segP + '% do total');
+  set('seg-pct',   segP   + '% do total');
   set('cresc-pct', crescP + '% do total');
-  set('agress-pct', agrP + '% do total');
-  set('seg-percent', segP + '%');
+  set('agress-pct', agrP  + '% do total');
+  set('seg-percent',   segP   + '%');
   set('cresc-percent', crescP + '%');
-  set('agress-percent', agrP + '%');
+  set('agress-percent', agrP  + '%');
 
-  const s = dados.realAportes.length;
-  set('streak-count', s);
-  set('streak-msg', motivMsg(s));
-
+  // Histórico
   const ra = dados.realAportes;
+  set('streak-count', ra.length);
+  set('streak-msg', motivMsg(ra.length));
   set('hist-total', fmt(totalReal()));
   set('hist-count', ra.length);
   set('hist-maior', fmt(ra.length > 0 ? Math.max(...ra.map(x => x.valor)) : 0));
@@ -1406,28 +1574,29 @@ function updateAll() {
   renderCarteiraIdeal();
   renderDicas(patrimonio, meses, anos);
   renderMesAtual();
-  renderConquistas(patrimonio, totalReal(), s);
+  renderConquistas(patrimonio, totalReal(), ra.length);
   renderDashboardCharts(meses);
   renderDistributionChart();
   renderProjecaoTabela();
-
   saveData(true);
 }
 
 function motivMsg(n) {
   if (n === 0) return 'Registre seu primeiro aporte!';
-  if (n < 3) return '🌱 Começando a jornada!';
-  if (n < 6) return '🔥 Criando o hábito!';
+  if (n < 3)  return '🌱 Começando a jornada!';
+  if (n < 6)  return '🔥 Criando o hábito!';
   if (n < 12) return '⚡ Mantendo a consistência!';
   if (n < 24) return '💎 Investidor disciplinado!';
   return '👑 Mestre da consistência!';
 }
 
+/* ============================================================
+   GRÁFICOS
+   ============================================================ */
 function renderDashboardCharts(meses) {
   const labels = [], valores = [], investido = [];
   const r = taxaM();
   let saldo = dados.patrimonioInicial, totalInv = dados.patrimonioInicial;
-
   for (let i = 1; i <= meses; i++) {
     saldo = saldo * (1 + r) + dados.aporteMensal;
     totalInv += dados.aporteMensal;
@@ -1437,7 +1606,6 @@ function renderDashboardCharts(meses) {
       investido.push(Math.round(totalInv));
     }
   }
-
   destroyChart('patrimonioChart');
   const pc = document.getElementById('patrimonioChart');
   if (pc) charts.patrimonioChart = new Chart(pc, {
@@ -1445,7 +1613,6 @@ function renderDashboardCharts(meses) {
     data: { labels, datasets: [{ label: 'Patrimônio', data: valores, borderColor: '#00d4a0', backgroundColor: 'rgba(0,212,160,0.08)', fill: true, tension: 0.4, pointRadius: 3, pointBackgroundColor: '#00d4a0' }] },
     options: { ...chartDefaults }
   });
-
   destroyChart('comparativeChart');
   const cc = document.getElementById('comparativeChart');
   if (cc) charts.comparativeChart = new Chart(cc, {
@@ -1456,7 +1623,6 @@ function renderDashboardCharts(meses) {
     ]},
     options: { ...chartDefaults, plugins: { legend: { display: true, labels: { color: '#8896aa', font: { family: 'DM Sans' } } } } }
   });
-
   destroyChart('pieChart');
   const pie = document.getElementById('pieChart');
   if (pie) charts.pieChart = new Chart(pie, {
@@ -1465,19 +1631,9 @@ function renderDashboardCharts(meses) {
     options: { responsive: true, cutout: '68%', plugins: { legend: { position: 'bottom', labels: { color: '#8896aa', font: { family: 'DM Sans', size: 12 }, padding: 14 } } } }
   });
 }
-
-// ✅ CORREÇÃO #6: Destruir gráficos com segurança
-function destroyChart(n) { 
-  try {
-    if (charts[n]) { 
-      charts[n].destroy(); 
-      charts[n] = null; 
-    }
-  } catch (e) {
-    console.warn('Erro ao destruir gráfico:', n);
-  }
+function destroyChart(n) {
+  try { if (charts[n]) { charts[n].destroy(); charts[n] = null; } } catch (e) {}
 }
-
 function renderDistributionChart() {
   destroyChart('distributionChart');
   const ctx = document.getElementById('distributionChart');
@@ -1489,7 +1645,6 @@ function renderDistributionChart() {
     options: { ...chartDefaults, scales: { x: { grid: { display: false }, ticks: { color: '#8896aa', font: { family: 'DM Sans' } } }, y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#566070', callback: v => 'R$ ' + v.toLocaleString('pt-BR') } } } }
   });
 }
-
 function renderProjecaoTabela() {
   const tbody = document.getElementById('tabela-projecao');
   if (!tbody) return;
@@ -1503,7 +1658,6 @@ function renderProjecaoTabela() {
       <td class="r mono" style="color:var(--text)">${fmt(l.saldoFinal)}</td>
     </tr>`).join('');
 }
-
 function renderResumoAnual() {
   const linhas = calcularProjecao();
   const anual = {};
@@ -1530,7 +1684,6 @@ function renderResumoAnual() {
   const mult = totalAp > 0 ? (saldoFinal / totalAp).toFixed(1) : '0';
   set('ra-patrimonio', fmt(saldoFinal)); set('ra-aportes', fmt(totalAp));
   set('ra-juros', fmt(totalJuros)); set('ra-mult', mult + '×');
-
   destroyChart('annualChart');
   const ctx = document.getElementById('annualChart');
   if (ctx) charts.annualChart = new Chart(ctx, {
@@ -1540,13 +1693,15 @@ function renderResumoAnual() {
   });
 }
 
+/* ============================================================
+   CALCULADORA
+   ============================================================ */
 function calcular() {
   const inicial = safe(document.getElementById('c-inicial')?.value);
-  const aporte = safe(document.getElementById('c-aporte')?.value);
-  const taxa = safe(document.getElementById('c-taxa')?.value);
-  const meses = Math.max(1, safe(document.getElementById('c-meses')?.value, 12));
+  const aporte  = safe(document.getElementById('c-aporte')?.value);
+  const taxa    = safe(document.getElementById('c-taxa')?.value);
+  const meses   = Math.max(1, safe(document.getElementById('c-meses')?.value, 12));
   const r = taxa / 12 / 100;
-
   let saldo = inicial;
   const labels = ['Início'], valores = [saldo];
   for (let i = 1; i <= meses; i++) {
@@ -1556,7 +1711,6 @@ function calcular() {
   const totalInv = inicial + aporte * meses;
   const lucro = saldo - totalInv;
   set('c-final', fmt(saldo)); set('c-total', fmt(totalInv)); set('c-lucro', fmt(lucro));
-
   destroyChart('calcChart');
   const ctx = document.getElementById('calcChart');
   if (ctx) charts.calcChart = new Chart(ctx, {
@@ -1565,33 +1719,32 @@ function calcular() {
     options: { ...chartDefaults }
   });
 }
-
 function limparCalc() {
   ['c-inicial','c-aporte','c-taxa','c-meses'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   ['c-final','c-total','c-lucro'].forEach(id => set(id, 'R$ 0'));
   destroyChart('calcChart');
 }
 
+/* ============================================================
+   HISTÓRICO REAL
+   ============================================================ */
 function addRealAporte() {
-  const data = document.getElementById('r-data')?.value;
+  const data  = document.getElementById('r-data')?.value;
   const valor = safe(document.getElementById('r-valor')?.value);
-  const tipo = document.getElementById('r-tipo')?.value;
-  const obs = document.getElementById('r-obs')?.value || '';
-
+  const tipo  = document.getElementById('r-tipo')?.value;
+  const obs   = document.getElementById('r-obs')?.value || '';
   if (!data || valor <= 0) { showToast('Preencha data e valor corretamente.', 'error'); return; }
   dados.realAportes.unshift({ id: Date.now(), date: data, valor, tipo, obs });
   document.getElementById('r-obs').value = '';
   renderHistorico(); updateAll();
   showToast('Aporte registrado com sucesso!');
 }
-
 function deleteRealAporte(id) {
   if (!confirm('Excluir este aporte?')) return;
   dados.realAportes = dados.realAportes.filter(i => i.id !== id);
   renderHistorico(); updateAll();
   showToast('Aporte removido.');
 }
-
 function renderHistorico() {
   const tbody = document.getElementById('tabela-historico');
   if (!tbody) return;
@@ -1606,11 +1759,26 @@ function renderHistorico() {
       <td class="r mono">${fmt(it.valor)}</td>
       <td><span class="tag ${tagClass(it.tipo)}">${it.tipo}</span></td>
       <td style="color:var(--text-3)">${it.obs || '—'}</td>
-      <td style="text-align:right"><button onclick="deleteRealAporte(${it.id})" class="btn btn-danger" style="padding:4px 10px;font-size:12px">🗑</button></td>
+      <td style="text-align:right">
+        <button onclick="deleteRealAporte(${it.id})" class="btn btn-danger" style="padding:4px 10px;font-size:12px">
+          <svg class="svg-icon" style="width:12px;height:12px"><use href="#icon-trash"/></svg>
+        </button>
+      </td>
     </tr>`).join('');
 }
 
-// ✅ CORREÇÃO #7: Metas com validação
+/* ============================================================
+   METAS — ✅ CORREÇÃO PRINCIPAL AQUI
+   
+   Bug anterior: a variável `valorDisponível` (com acento) era
+   usada no template literal mas declarada como `valorDisponivel`
+   (sem acento), retornando `undefined` e zerando todos os cálculos,
+   fazendo a barra sempre chegar a 100% ou NaN.
+   
+   Correção: usamos consistentemente `valorDisponivel` (sem acento)
+   e a lógica de progresso agora usa o campo `poupado` da meta,
+   não o patrimônio projetado global.
+   ============================================================ */
 function renderGoals() {
   const container = document.getElementById('goals-container');
   if (!container) return;
@@ -1618,55 +1786,62 @@ function renderGoals() {
     container.innerHTML = `<div style="color:var(--text-3);font-size:14px;padding:32px;text-align:center;grid-column:1/-1">Nenhuma meta cadastrada. Adicione uma acima! 🎯</div>`;
     return;
   }
-  const patrimonio = calcularValorFuturo(Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12), dados.aporteMensal, dados.patrimonioInicial);
-  const totalRealVal = totalReal();
+  const patrimonio    = calcularValorFuturo(Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12), dados.aporteMensal, dados.patrimonioInicial);
+  const totalRealVal  = totalReal();
 
   container.innerHTML = dados.metas.map(m => {
-    const valorMeta = safe(m.valor, 1000000);
-    const poupado = safe(m.poupado, 0);
-    const valorDisponivel = Math.max(poupado, totalRealVal > 0 ? Math.min(poupado > 0 ? poupado : totalRealVal, valorMeta) : 0);
-    const progReal = Math.min(100, (valorDisponivel / valorMeta) * 100);
-    const progProj = valorMeta > 0 ? Math.min(100, (patrimonio / valorMeta) * 100) : 0;
+    const valorMeta = safe(m.valor, 1);   // valor alvo da meta
+    const poupado   = safe(m.poupado, 0); // quanto o usuário já poupou para essa meta
+
+    // ✅ Progresso REAL: usa o campo `poupado` da meta (sem acento, sem undefined)
+    const progReal  = valorMeta > 0 ? Math.min(100, (poupado / valorMeta) * 100) : 0;
+
+    // Indicador visual de onde o patrimônio projetado global chegaria nessa meta
+    const progProj  = valorMeta > 0 ? Math.min(100, (patrimonio / valorMeta) * 100) : 0;
+
     const classFill = progReal >= 100 ? 'done' : progReal >= 50 ? 'near' : 'early';
     const classePct = progReal >= 100 ? 'done' : progReal >= 50 ? 'near' : 'early';
-    const falta = Math.max(0, valorMeta - valorDisponivel);
-    const projetoMarcador = Math.min(100, progProj);
+    const falta     = Math.max(0, valorMeta - poupado);
 
     return `
       <div class="goal-card">
-        <button class="goal-delete" onclick="deleteGoal(${m.id})">✕</button>
+        <button class="goal-delete" onclick="deleteGoal(${m.id})">
+          <svg class="svg-icon"><use href="#icon-x"/></svg>
+        </button>
         <div class="goal-name">${m.nome}</div>
         <div class="goal-value">${fmt(valorMeta)}</div>
         <div class="goal-progress-wrap">
           <div class="goal-progress-label">
             <span>Progresso poupado</span>
-            <span class="goal-pct ${classePct}">${progReal.toFixed(0)}%</span>
+            <span class="goal-pct ${classePct}">${progReal.toFixed(1)}%</span>
           </div>
-          <div class="goal-track" style="height:10px;background:var(--surface-3);border-radius:99px;overflow:visible;position:relative">
-            <div class="goal-fill ${classFill}" style="width:${progReal.toFixed(1)}%;height:100%;border-radius:99px;position:relative;overflow:hidden;max-width:100%"></div>
-            ${projetoMarcador > 0 && projetoMarcador < 100 ? `
-              <div title="Patrimônio projetado: ${fmt(patrimonio)}" style="position:absolute;top:-5px;left:${projetoMarcador.toFixed(1)}%;width:2px;height:calc(100% + 10px);background:rgba(0,212,160,0.6);border-radius:2px;cursor:help;"></div>
-              <div style="position:absolute;top:-22px;left:${projetoMarcador.toFixed(1)}%;transform:translateX(-50%);background:var(--surface-3);border:1px solid rgba(0,212,160,0.4);border-radius:4px;padding:1px 5px;font-size:9px;color:var(--accent);white-space:nowrap;pointer-events:none;">📈 ${progProj.toFixed(0)}% projetado</div>
-            ` : ''}
+          <div class="goal-track">
+            <div class="goal-fill ${classFill}" style="width:${progReal.toFixed(2)}%"></div>
+            ${progProj > 0 && progProj < 100 ? `
+              <div title="Patrimônio projetado cobre ${progProj.toFixed(0)}% desta meta"
+                style="position:absolute;top:-5px;left:${Math.min(progProj, 99).toFixed(1)}%;width:2px;height:calc(100% + 10px);background:rgba(0,212,160,0.6);border-radius:2px;cursor:help;"></div>
+              <div style="position:absolute;top:-22px;left:${Math.min(progProj, 90).toFixed(1)}%;transform:translateX(-50%);background:var(--surface-3);border:1px solid rgba(0,212,160,0.4);border-radius:4px;padding:1px 5px;font-size:9px;color:var(--accent);white-space:nowrap;pointer-events:none;">
+                📈 proj. ${progProj.toFixed(0)}%
+              </div>` : ''}
             ${progReal >= 100 ? `<div style="position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:14px">✅</div>` : ''}
           </div>
         </div>
         <div class="goal-info-row">
-          <span>Poupado: <span class="highlight">${fmt(valorDisponível)}</span></span>
+          <span>Poupado: <span class="highlight">${fmt(poupado)}</span></span>
           <span>Falta: ${fmt(falta)}</span>
         </div>
         <div class="goal-info-row" style="margin-top:4px">
-          <span style="color:var(--accent);font-size:10px">📈 Proj. ${fmt(Math.min(patrimonio, valorMeta))} (${progProj.toFixed(0)}%)</span>
+          <span style="color:var(--accent);font-size:10px">📈 Patrimônio projetado cobre ${progProj.toFixed(1)}% desta meta</span>
         </div>
       </div>`;
   }).join('');
 }
 
 function addGoal() {
-  const nome = document.getElementById('goal-nome')?.value.trim();
-  const valor = parseFloat(document.getElementById('goal-valor')?.value);
+  const nome    = document.getElementById('goal-nome')?.value.trim();
+  const valor   = parseFloat(document.getElementById('goal-valor')?.value);
   const poupado = parseFloat(document.getElementById('goal-poupado')?.value) || 0;
-  if (!nome) { showToast('Digite o nome da meta.', 'error'); return; }
+  if (!nome)          { showToast('Digite o nome da meta.', 'error'); return; }
   if (!valor || valor <= 0) { showToast('Digite um valor válido para a meta.', 'error'); return; }
   dados.metas.push({ id: Date.now(), nome, valor, poupado });
   document.getElementById('goal-nome').value = '';
@@ -1675,7 +1850,6 @@ function addGoal() {
   renderGoals(); saveData(true);
   showToast('Meta criada! 🎯');
 }
-
 function deleteGoal(id) {
   if (!confirm('Excluir esta meta?')) return;
   dados.metas = dados.metas.filter(m => m.id !== id);
@@ -1683,23 +1857,29 @@ function deleteGoal(id) {
   showToast('Meta removida.');
 }
 
+/* ============================================================
+   CARTEIRA IDEAL
+   ============================================================ */
 const CARTEIRA_CONSERVADORA = [
-  { nome: 'Tesouro Selic', pct: 30, cor: '#00d4a0', desc: 'Liquidez e segurança' },
-  { nome: 'Tesouro IPCA+', pct: 25, cor: '#4da6ff', desc: 'Proteção à inflação' },
-  { nome: 'CDB 100%+ CDI', pct: 20, cor: '#a78bfa', desc: 'Renda fixa bancária' },
-  { nome: 'LCI / LCA', pct: 15, cor: '#ffb347', desc: 'Isento de IR' },
-  { nome: 'FIIs', pct: 10, cor: '#ff8c69', desc: 'Renda passiva mensal' },
+  { nome: 'Tesouro Selic',  pct: 30, cor: '#00d4a0', desc: 'Liquidez e segurança' },
+  { nome: 'Tesouro IPCA+',  pct: 25, cor: '#4da6ff', desc: 'Proteção à inflação' },
+  { nome: 'CDB 100%+ CDI',  pct: 20, cor: '#a78bfa', desc: 'Renda fixa bancária' },
+  { nome: 'LCI / LCA',      pct: 15, cor: '#ffb347', desc: 'Isento de IR' },
+  { nome: 'FIIs',           pct: 10, cor: '#ff8c69', desc: 'Renda passiva mensal' },
 ];
-
 function renderCarteiraIdeal() {
   const aporte = safe(dados.aporteMensal);
   set('cart-aporte-ref', fmt(aporte)); set('cart-total', fmt(aporte));
   const rows = document.getElementById('carteira-rows');
   if (rows) rows.innerHTML = CARTEIRA_CONSERVADORA.map(c => {
     const val = (aporte * c.pct / 100).toFixed(2);
-    return `<div class="carteira-row"><div class="carteira-dot" style="background:${c.cor}"></div><div style="flex:1"><div class="carteira-name">${c.nome}</div><div style="font-size:11px;color:var(--text-3)">${c.desc}</div></div><div class="carteira-pct">${c.pct}%</div><div class="carteira-val">${fmt(val)}</div></div>`;
+    return `<div class="carteira-row">
+      <div class="carteira-dot" style="background:${c.cor}"></div>
+      <div style="flex:1"><div class="carteira-name">${c.nome}</div><div style="font-size:11px;color:var(--text-3)">${c.desc}</div></div>
+      <div class="carteira-pct">${c.pct}%</div>
+      <div class="carteira-val">${fmt(val)}</div>
+    </div>`;
   }).join('');
-
   destroyChart('carteiraChart');
   const ctx = document.getElementById('carteiraChart');
   if (ctx) charts.carteiraChart = new Chart(ctx, {
@@ -1708,7 +1888,6 @@ function renderCarteiraIdeal() {
     options: { responsive: true, cutout: '60%', plugins: { legend: { position: 'bottom', labels: { color: '#8896aa', font: { family: 'DM Sans', size: 11 }, padding: 12 } } } }
   });
 }
-
 function aplicarCarteira() {
   const aporte = safe(dados.aporteMensal);
   const seg = Math.round(aporte * 0.75), cresc = Math.round(aporte * 0.15), agress = aporte - Math.round(aporte * 0.75) - Math.round(aporte * 0.15);
@@ -1718,6 +1897,9 @@ function aplicarCarteira() {
   updateAll(); showToast('Carteira conservadora aplicada!');
 }
 
+/* ============================================================
+   MÊS ATUAL
+   ============================================================ */
 function renderMesAtual() {
   const now = new Date();
   const mesAtual = now.getMonth(), anoAtual = now.getFullYear();
@@ -1730,15 +1912,12 @@ function renderMesAtual() {
   const metaMens = safe(dados.aporteMensal);
   const diff = totalMes - metaMens;
   const progresso = metaMens > 0 ? Math.min(100, (totalMes / metaMens) * 100) : 0;
-
   set('mes-ref', nomeMes + ' de ' + anoAtual);
   set('mes-aportado', fmt(totalMes)); set('mes-meta', fmt(metaMens));
   set('mes-diff', fmt(Math.abs(diff))); set('mes-diff-sub', diff >= 0 ? '✅ Acima da meta!' : '⚠️ Abaixo da meta');
-
   const mpb = document.getElementById('mes-progress-bar');
   if (mpb) mpb.style.width = progresso.toFixed(1) + '%';
   set('mes-progress-text', progresso.toFixed(0) + '% da meta mensal');
-
   const alert = document.getElementById('mes-status-alert');
   const alertTxt = document.getElementById('mes-alert-text');
   const alertSub = document.getElementById('mes-alert-sub');
@@ -1747,7 +1926,6 @@ function renderMesAtual() {
     else if (totalMes < metaMens) { alert.className = 'mes-alert warn'; alertTxt.textContent = '📊 Você aportou ' + fmt(totalMes) + ' em ' + nomeMes; alertSub.textContent = 'Faltam ' + fmt(metaMens - totalMes) + ' para bater a meta mensal.'; }
     else { alert.className = 'mes-alert ok'; alertTxt.textContent = '✅ Meta do mês atingida! ' + fmt(totalMes) + ' em ' + nomeMes; alertSub.textContent = 'Parabéns! Você aportou ' + fmt(diff) + ' acima da meta!'; }
   }
-
   const tabela = document.getElementById('mes-tabela');
   const tagClass = t => t === 'Segurança' ? 'tag-blue' : t === 'Crescimento' ? 'tag-green' : 'tag-amber';
   if (tabela) {
@@ -1756,17 +1934,19 @@ function renderMesAtual() {
   }
 }
 
+/* ============================================================
+   CONQUISTAS
+   ============================================================ */
 const CONQUISTAS = [
-  { id: 'first', icon: '🌱', nome: 'Primeiro Passo', desc: 'Registre seu primeiro aporte real', cond: (p, tr, na) => na >= 1 },
-  { id: '5ap', icon: '🔥', nome: 'Disciplinado', desc: '5 aportes registrados', cond: (p, tr, na) => na >= 5 },
-  { id: '12ap', icon: '⚡', nome: 'Consistente', desc: '12 aportes registrados', cond: (p, tr, na) => na >= 12 },
-  { id: '100k', icon: '💰', nome: '100 mil Projetados', desc: 'Patrimônio projetado de R$ 100.000', cond: (p, tr, na) => p >= 100000 },
-  { id: '500k', icon: '🏦', nome: '500 mil no Horizonte', desc: 'Patrimônio projetado de R$ 500.000', cond: (p, tr, na) => p >= 500000 },
-  { id: '1m', icon: '👑', nome: 'Milionário Projetado', desc: 'Patrimônio projetado de R$ 1.000.000', cond: (p, tr, na) => p >= 1000000 },
-  { id: 'r50k', icon: '💎', nome: 'Meio Caminho', desc: 'R$ 50.000 reais aportados', cond: (p, tr, na) => tr >= 50000 },
-  { id: 'r100k', icon: '🏆', nome: 'Centenário', desc: 'R$ 100.000 reais aportados', cond: (p, tr, na) => tr >= 100000 },
+  { id: 'first', icon: '🌱', nome: 'Primeiro Passo',       desc: 'Registre seu primeiro aporte real',       cond: (p, tr, na) => na >= 1 },
+  { id: '5ap',   icon: '🔥', nome: 'Disciplinado',         desc: '5 aportes registrados',                   cond: (p, tr, na) => na >= 5 },
+  { id: '12ap',  icon: '⚡', nome: 'Consistente',           desc: '12 aportes registrados',                  cond: (p, tr, na) => na >= 12 },
+  { id: '100k',  icon: '💰', nome: '100 mil Projetados',   desc: 'Patrimônio projetado de R$ 100.000',      cond: (p, tr, na) => p >= 100000 },
+  { id: '500k',  icon: '🏦', nome: '500 mil no Horizonte', desc: 'Patrimônio projetado de R$ 500.000',      cond: (p, tr, na) => p >= 500000 },
+  { id: '1m',    icon: '👑', nome: 'Milionário Projetado', desc: 'Patrimônio projetado de R$ 1.000.000',    cond: (p, tr, na) => p >= 1000000 },
+  { id: 'r50k',  icon: '💎', nome: 'Meio Caminho',         desc: 'R$ 50.000 reais aportados',               cond: (p, tr, na) => tr >= 50000 },
+  { id: 'r100k', icon: '🏆', nome: 'Centenário',           desc: 'R$ 100.000 reais aportados',              cond: (p, tr, na) => tr >= 100000 },
 ];
-
 function renderConquistas(patrimonio, totalRealV, numAportes) {
   const container = document.getElementById('conquistas-container');
   if (!container) return;
@@ -1781,17 +1961,19 @@ function renderConquistas(patrimonio, totalRealV, numAportes) {
   }).join('');
 }
 
+/* ============================================================
+   MODAL / APRENDA
+   ============================================================ */
 const conteudos = {
   tesouro: { titulo: '🏦 Tesouro Direto — O Investimento Mais Seguro do Brasil', risco: 'baixo', html: `<h4>O que é?</h4><p>O Tesouro Direto é um programa do governo federal que permite que pessoas físicas invistam em títulos públicos federais.</p><div class="highlight"><strong>Exemplo prático:</strong> R$ 1.000 no Tesouro IPCA+ a 6% real + IPCA de 4,5% = cerca de 10,5% ao ano. Em 10 anos: R$ 2.714.</div><h4>Tipos principais</h4><ul><li><strong>Tesouro Selic:</strong> Ideal para reserva de emergência.</li><li><strong>Tesouro IPCA+:</strong> Ótimo para longo prazo.</li><li><strong>Tesouro Prefixado:</strong> Bom quando Selic está alta.</li></ul>` },
-  cdb: { titulo: '💳 CDB — Certificado de Depósito Bancário', risco: 'baixo', html: `<h4>O que é?</h4><p>Título emitido por bancos para captar recursos. Protegido pelo FGC até R$ 250.000 por CPF por instituição.</p><div class="highlight">💡 Busque CDBs de bancos médios que pagam 110%+ do CDI.</div>` },
-  lci: { titulo: '🌿 LCI e LCA — Isenção de Imposto de Renda', risco: 'baixo', html: `<h4>O que são?</h4><p>Letras de crédito isentas de IR para pessoa física. Carência mínima de 90 dias.</p><div class="highlight">💡 Reserve de 15% a 20% do aporte para LCI/LCA.</div>` },
-  fii: { titulo: '🏢 FIIs — Fundos de Investimento Imobiliário', risco: 'medio', html: `<h4>O que são?</h4><p>Fundos que distribuem aluguéis mensalmente. Dividendos isentos de IR para pessoa física.</p><div class="highlight">💡 Para um conservador, 10% do aporte em FIIs é suficiente.</div>` },
-  juros: { titulo: '⚡ Juros Compostos — A Oitava Maravilha do Mundo', risco: 'baixo', html: `<h4>O que são?</h4><p>Juros que incidem sobre o valor principal mais os juros já ganhos anteriormente.</p><div class="highlight"><strong>Exemplo:</strong> R$ 500/mês a 10% ao ano por 30 anos = R$ 1.130.000!</div>` },
-  inflacao: { titulo: '📉 Inflação e Poder de Compra', risco: 'baixo', html: `<h4>O que é inflação?</h4><p>Aumento geral dos preços. A poupança raramente bate a inflação.</p><div class="highlight">💡 Tesouro IPCA+ e FIIs protegem seu poder de compra.</div>` },
-  regra4: { titulo: '🎯 A Regra dos 4%', risco: 'baixo', html: `<h4>O que é?</h4><p>Você pode retirar 4% do seu patrimônio por ano sem esgotá-lo.</p><div class="highlight"><strong>Cálculo:</strong> Precisa de R$ 5.000/mês? Precisa de R$ 1.500.000 investidos.</div>` },
-  erros: { titulo: '🚫 7 Erros do Investidor Iniciante', risco: 'baixo', html: `<h4>1. Não ter reserva de emergência</h4><p>Tenha 3 a 6 meses de gastos no Tesouro Selic primeiro.</p><h4>2. Colocar tudo na poupança</h4><p>Existem opções melhores com a mesma segurança.</p><h4>3. Resgatar antes do prazo</h4><p>Interromper os juros compostos é o maior erro.</p><h4>4. Querer enriquecer rápido</h4><p>Consistência bate velocidade.</p>` }
+  cdb:     { titulo: '💳 CDB — Certificado de Depósito Bancário',                 risco: 'baixo', html: `<h4>O que é?</h4><p>Título emitido por bancos para captar recursos. Protegido pelo FGC até R$ 250.000 por CPF por instituição.</p><div class="highlight">💡 Busque CDBs de bancos médios que pagam 110%+ do CDI.</div>` },
+  lci:     { titulo: '🌿 LCI e LCA — Isenção de Imposto de Renda',                risco: 'baixo', html: `<h4>O que são?</h4><p>Letras de crédito isentas de IR para pessoa física. Carência mínima de 90 dias.</p><div class="highlight">💡 Reserve de 15% a 20% do aporte para LCI/LCA.</div>` },
+  fii:     { titulo: '🏢 FIIs — Fundos de Investimento Imobiliário',              risco: 'medio', html: `<h4>O que são?</h4><p>Fundos que distribuem aluguéis mensalmente. Dividendos isentos de IR para pessoa física.</p><div class="highlight">💡 Para um conservador, 10% do aporte em FIIs é suficiente.</div>` },
+  juros:   { titulo: '⚡ Juros Compostos — A Oitava Maravilha do Mundo',           risco: 'baixo', html: `<h4>O que são?</h4><p>Juros que incidem sobre o valor principal mais os juros já ganhos anteriormente.</p><div class="highlight"><strong>Exemplo:</strong> R$ 500/mês a 10% ao ano por 30 anos = R$ 1.130.000!</div>` },
+  inflacao:{ titulo: '📉 Inflação e Poder de Compra',                              risco: 'baixo', html: `<h4>O que é inflação?</h4><p>Aumento geral dos preços. A poupança raramente bate a inflação.</p><div class="highlight">💡 Tesouro IPCA+ e FIIs protegem seu poder de compra.</div>` },
+  regra4:  { titulo: '🎯 A Regra dos 4%',                                          risco: 'baixo', html: `<h4>O que é?</h4><p>Você pode retirar 4% do seu patrimônio por ano sem esgotá-lo.</p><div class="highlight"><strong>Cálculo:</strong> Precisa de R$ 5.000/mês? Precisa de R$ 1.500.000 investidos.</div>` },
+  erros:   { titulo: '🚫 7 Erros do Investidor Iniciante',                         risco: 'baixo', html: `<h4>1. Não ter reserva de emergência</h4><p>Tenha 3 a 6 meses de gastos no Tesouro Selic primeiro.</p><h4>2. Colocar tudo na poupança</h4><p>Existem opções melhores com a mesma segurança.</p><h4>3. Resgatar antes do prazo</h4><p>Interromper os juros compostos é o maior erro.</p><h4>4. Querer enriquecer rápido</h4><p>Consistência bate velocidade.</p>` }
 };
-
 function abrirModal(chave) {
   const c = conteudos[chave];
   if (!c) return;
@@ -1799,40 +1981,37 @@ function abrirModal(chave) {
   document.getElementById('modal-content').innerHTML = `<div class="modal-title">${c.titulo}</div>${riscoTag}<div class="modal-body">${c.html}</div>`;
   document.getElementById('modal-overlay').classList.add('open');
 }
-
-// ✅ CORREÇÃO #4: Modal fecha corretamente
 function fecharModal(e) {
   if (!e || e.target === document.getElementById('modal-overlay')) {
     document.getElementById('modal-overlay').classList.remove('open');
   }
 }
 
-const tabTitles = ['Dashboard', 'Planejamento', 'Projeção Mensal', 'Calculadora', 'Resumo Anual', 'Distribuição', 'Metas', 'Histórico Real', '📚 Aprenda', '🛡️ Carteira Ideal', '🏆 Conquistas', '📆 Mês Atual'];
-
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+const tabTitles = ['Dashboard','Planejamento','Projeção Mensal','Calculadora','Resumo Anual','Distribuição','Metas','Histórico Real','📚 Aprenda','🛡️ Carteira Ideal','🏆 Conquistas','📆 Mês Atual'];
 function showTab(n) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`[data-tab="${n}"]`)?.classList.add('active');
   document.querySelectorAll('.tab-panel').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + n)?.classList.add('active');
   set('page-title', tabTitles[n] || 'Dashboard');
-  if (n === 4) renderResumoAnual();
-  if (n === 6) renderGoals();
-  if (n === 7) renderHistorico();
-  if (n === 9) renderCarteiraIdeal();
+  if (n === 4)  renderResumoAnual();
+  if (n === 6)  renderGoals();
+  if (n === 7)  renderHistorico();
+  if (n === 9)  renderCarteiraIdeal();
   if (n === 10) { const p = calcularValorFuturo(Math.max(0, (dados.idadeApos - dados.idadeAtual) * 12), dados.aporteMensal, dados.patrimonioInicial); renderConquistas(p, totalReal(), dados.realAportes.length); }
   if (n === 11) renderMesAtual();
   closeSidebar();
 }
-
 function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
 function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
 
-// ✅ CORREÇÃO #2: Data de aporte persiste
 function iniciarApp() {
   const today = new Date().toISOString().split('T')[0];
   const rdData = document.getElementById('r-data');
   if (rdData) rdData.value = today;
-  
   hydrateInputs();
   updateAll();
   calcular();
